@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCSE German Speaking Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging exam-room practice. IDEA: the printed stimulus cards handed over in the prep room.
+   PICTURE: the live card + examiner panel. COLOUR: paper white, ink, signal red for recording, gold for "your turn".
+   TYPE: Barlow Condensed headings, Atkinson Hyperlegible body. LAYOUT: tabs, card left, examiner right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#14161b);--card:light-dark(#fff,#1f232b);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a3a9b6);--line:light-dark(#d5d9e0,#343a46);--red:#d1271b;--gold:#f2b705;--goldbg:light-dark(#fff6d6,#3a3115);--ok:light-dark(#1d7a3a,#5fd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button.rec{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--card);padding:18px 0 0}
+header h1{font-size:clamp(30px,5vw,44px);margin:0}
+header .sub{opacity:.75;margin:2px 0 14px;font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.who input{background:transparent;border-color:#ffffff55;color:var(--card);width:min(220px,100%)}
+.who input::placeholder{color:#ffffff99}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--card);text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700;opacity:.75}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+nav a .n{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:13px;padding:0 7px;margin-left:4px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>GCSE German speaking: Higher practice</h1>
+    <p class="sub">Pearson Edexcel 1GN0 format: Read aloud · Role play · Picture task and conversation</p>
+    <div class="who">
+      <input id="sName" placeholder="Your name" autocomplete="name" aria-label="Your name">
+      <input id="sGroup" placeholder="Class, e.g. 11G2" aria-label="Class">
+    </div>
+    <nav id="nav">
+      <a href="#mock">Mock exam</a><a href="#read">Read aloud</a><a href="#role">Role play</a><a href="#picture">Picture task</a><a href="#recordings">My recordings <span class="n hide" id="recCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main.wrap{padding-top:28px;padding-bottom:60px}
+.intro{max-width:70ch;margin:0 0 18px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pick button[aria-pressed=true]{background:var(--goldbg);border-color:var(--gold)}
+.pickbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.pickbar select{max-width:100%;min-width:min(340px,100%)}
+.prog{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);box-shadow:0 1px 0 var(--line)}
+.card .tag{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}
+.card h2{font-size:clamp(26px,4vw,34px)}
+.passage{font-size:clamp(19px,2.4vw,22px);line-height:1.75;margin:10px 0 0}
+.collected{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+.prompts{list-style:none;padding:0;margin:12px 0 0;counter-reset:p}
+.prompts li{counter-increment:p;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px;border-radius:10px;align-items:start}
+.prompts li::before{content:counter(p);width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700}
+.prompts li.q::before{content:"?";background:var(--ink);color:var(--card)}
+.prompts li.now{background:var(--goldbg);outline:2px solid var(--gold)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media(max-width:520px){.pics{grid-template-columns:minmax(0,1fr)}}
+.pic{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:none;min-height:0;display:block;width:100%}
+.pic svg{display:block;width:100%;height:auto}
+.pic[aria-pressed=true]{border-color:var(--gold)}
+.pics.one{grid-template-columns:minmax(0,1fr)}
+.pic span{display:block;padding:6px;font-size:14px;background:var(--bg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+<main class="wrap">
+<style>
+.mic{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-radius:12px;margin:0 0 22px;border:2px solid var(--line);background:var(--card)}
+.mic.ok{border-color:var(--ok)}.mic.bad{border-color:var(--red);background:light-dark(#fde8e6,#3a1714)}
+.mic .lv{flex:1 1 140px;height:14px;border-radius:7px;background:var(--bg);overflow:hidden}
+.mic .lv i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+</style>
+  <div class="mic" id="mic" role="status"><b id="micMsg">Microphone: checking…</b><div class="lv hide" id="micLv"><i></i></div><button id="micBtn" class="pri hide">Turn on microphone</button><button id="micDone" class="hide">Done</button><p id="micHelp" class="small hide" style="flex-basis:100%;margin:0"></p></div>
+  <section id="v-mock">
+    <h2 style="font-size:36px">Full mock exam</h2>
+    <p class="intro">You get three cards, 15 minutes of preparation (14 silent + 1 in the exam room) and a notes box like your sheet of A4 paper. Then the examiner takes you through all three tasks in order (10–12 minutes), and the whole exam is recorded.</p>
+    <div class="pick" id="mockTheme"></div>
+    <div class="actions"><button class="pri" id="mockGo">Get my cards and start preparation</button></div>
+    <div class="prog mute" id="mockProg"></div>
+    <div class="actions"><button id="resetProg" class="small">Reset my progress</button></div>
+  </section>
+
+  <section id="v-prep" class="hide">
+    <div class="actions" style="margin:0 0 16px;align-items:center">
+      <strong style="font-size:34px;font-family:'Barlow Condensed'" id="prepClock">15:00</strong>
+      <span class="mute" id="prepMsg">Silent preparation. Read all three cards and make notes.</span>
+      <button class="rec" id="prepStart">Start the exam now</button>
+      <button id="prepCancel">Cancel</button>
+    </div>
+    <div class="grid">
+      <div id="prepCards" style="display:grid;gap:16px"></div>
+      <div class="card"><h3 style="font-size:24px">My notes</h3><p class="small mute">You can use these notes during the exam.</p><textarea id="notes" rows="16" style="width:100%"></textarea></div>
+    </div>
+  </section>
+
+  <section id="v-read" class="hide"><h2 style="font-size:36px">Task 1: Read aloud</h2>
+    <p class="intro">Read a short text aloud (50–55 words). The examiner then takes the card away and asks two unseen questions in German: one about what you like, then "Was ist deine Meinung zu …?" The task takes about 2–2.5 minutes. There are 50 cards; you get a new one each time.</p>
+    <div class="pickbar" id="pickRead"></div><div id="prevRead"></div>
+  </section>
+  <section id="v-role" class="hide"><h2 style="font-size:36px">Task 2: Role play</h2>
+    <p class="intro">Five prompts in English. The examiner speaks first, in German, and uses <b>Sie</b>. Where you see <b>?</b> you must ask a question. The task takes about 1–1.5 minutes. There are 50 role plays.</p>
+    <div class="pickbar" id="pickRole"></div><div id="prevRole"></div>
+  </section>
+  <section id="v-picture" class="hide"><h2 style="font-size:36px">Task 3: Picture task and conversation</h2>
+    <p class="intro">Pick one of the two pictures and describe it (people, location, activity), then answer two questions: the second one is in the past tense. A conversation of about 5 minutes follows, covering past, present and future. There are 50 picture cards, and the conversation questions change every time.</p>
+    <div class="pickbar" id="pickPic"></div><div id="prevPic"></div>
+  </section>
+  <section id="v-recordings" class="hide"><h2 style="font-size:36px">My recordings</h2>
+    <p class="intro" id="recIntro"></p>
+    <div id="recList" style="display:grid;gap:14px"></div>
+  </section>
+
+<style>
+.exam .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.clock{font:700 28px "Barlow Condensed",sans-serif}
+.examiner{position:sticky;top:12px}
+.face{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.face i{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px}
+.face.talk i{box-shadow:0 0 0 6px var(--goldbg),0 0 0 9px var(--gold)}
+.bubble{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:20px;min-height:64px}
+.bubble.blur{filter:blur(7px);user-select:none}
+.turn{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--goldbg);border:2px solid var(--gold)}
+.turn b{display:block;font-size:18px}
+label.tg{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px;min-height:44px}
+label.tg input{min-height:0;width:20px;height:20px}
+.check{list-style:none;padding:0}.check li{padding:4px 0}
+.err{background:light-dark(#fde8e6,#3a1714);border:1px solid var(--red);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.rec-item audio{width:100%;margin:8px 0}
+.st{font-size:15px;font-weight:700}.st.ok{color:var(--ok)}.st.bad{color:var(--red)}
+</style>
+  <section id="v-exam" class="hide exam">
+    <div class="bar">
+      <span class="dot" id="recDot"></span><span class="clock" id="clock">0:00</span>
+      <span class="mute" id="phase"></span>
+    </div>
+    <div id="micErr" class="err hide"></div>
+    <div class="grid">
+      <div id="examCard"></div>
+      <div class="card examiner">
+        <div class="face" id="face"><i>E</i><div><b>Examiner</b><div class="small mute" id="exState">Ready</div></div></div>
+        <div class="bubble blur" id="bubble">…</div>
+        <label class="tg"><input type="checkbox" id="showText"> Show the examiner's words</label>
+        <div class="turn" id="turn"><b id="turnHead">Your turn</b><span id="turnHint"></span></div>
+        <div class="actions">
+          <button class="pri" id="next">Next ▶</button>
+          <button id="replay">Repeat question</button>
+          <button id="stop">End and save</button>
+        </div>
+        <details id="examNotesBox" class="hide" style="margin-top:14px"><summary style="min-height:44px;cursor:pointer">My notes</summary><div id="examNotes" style="white-space:pre-wrap"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-done" class="hide">
+    <div class="card" style="max-width:760px">
+      <h2 style="font-size:34px">Well done! Recording saved</h2>
+      <p id="doneMsg"></p>
+      <div id="doneRec"></div>
+      <h3 style="font-size:22px;margin-top:18px">Check yourself: listen back and tick off</h3>
+      <ul class="check" id="doneCheck"></ul>
+      <div class="actions"><button class="pri" id="doneAgain">Try another</button><a href="#recordings"><button>All my recordings</button></a></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+/* ===== TEACHER SETTING =====
+   Paste the web app URL from your Google Apps Script deployment between the quotes.
+   Leave it empty and students can still download their recordings to hand in. */
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbx9X-_HzI9rb6H5gc1ANBPDwLfdQ8_r7oQPfu4RSgColMIfMTMfkJ-WOWGGIg-lKeFbSA/exec";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== Scene illustration engine =====
+   A scene spec is "background|weather|item;item;…". Each item is "name x depth options…".
+   depth 0 = far, 1 = middle, 2 = near (decimals allowed).
+   Person options: c t a o (child/teen/adult/older), f m, pose (st wk run sit wave up ph hold eat point carry umb swim read),
+   +gl +cap +hat +beanie +hp +helm +bp +scarf +apron +coat, ss (short sleeves), sh (shorts), sk (skirt), =item (held), #rrggbb (top colour). */
+const PAL={top:['#d1271b','#1d4fa0','#2e7d8c','#f2b705','#5a4fa0','#e5732a','#3a8f4e','#c2185b','#37474f','#f5f5f5','#8d6e63','#00897b','#7cb342','#f48fb1','#64b5f6'],
+ bot:['#2f3b52','#1f2a44','#4e5d6c','#6d4c41','#263238','#7a8b99','#3e2723','#5c6bc0','#455a64'],
+ skin:['#f6d5b8','#f1c7a3','#e0ac69','#c98b5e','#8d5a3b','#5d3a24'],
+ hair:['#2b1d14','#4a2f1d','#7a4a24','#c08a3e','#e3c16f','#141414','#a0522d']};
+function rng(seed){let s=2166136261;for(const c of seed)s=Math.imul(s^c.charCodeAt(0),16777619)>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+const r_=(x,y,w,h,f,rx=0,ex='')=>{if(typeof rx==='string'){ex=rx;rx=0}return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${ex}/>`};
+const c_=(x,y,r,f,ex='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`;
+const e_=(x,y,rx,ry,f,ex='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${ex}/>`;
+const p_=(d,f,ex='')=>`<path d="${d}" fill="${f}" ${ex}/>`;
+const l_=(d,st,w=2,ex='')=>`<path d="${d}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`;
+const t_=(x,y,txt,size,f='#222',ex='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${f}" font-family="Arial,Helvetica,sans-serif" font-weight="700" text-anchor="middle" ${ex}>${txt}</text>`;
+const G=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let R=n>>16,Gc=n>>8&255,B=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+((1<<24)|(f(R)<<16)|(f(Gc)<<8)|f(B)).toString(16).slice(1)};
+
+/* ---------- held items, drawn at a hand position (unscaled person space) ---------- */
+const HELD={
+ phone:(x,y)=>r_(x-3.5,y-6,7,11,'#1b1b1b',1.5)+r_(x-2.5,y-5,5,8,'#6ec6ff',1),
+ book:(x,y,c)=>r_(x-8,y-6,16,11,c||'#c62828',1)+r_(x-.6,y-6,1.2,11,'#fff'),
+ cup:(x,y)=>r_(x-3.5,y-5,7,8,'#fff',1.5,'stroke="#999" stroke-width=".6"')+l_(`M${x+3.5} ${y-3}q3 1 0 4`,'#999',1),
+ ice:(x,y)=>p_(`M${x-4} ${y-4}L${x+4} ${y-4}L${x} ${y+7}Z`,'#d8a25e')+c_(x,y-7,4.5,'#f8bbd0')+c_(x+2,y-10,3.5,'#fff3c4'),
+ bag:(x,y,c)=>l_(`M${x-3} ${y}l1 4M${x+3} ${y}l-1 4`,'#555',1.2)+r_(x-7,y+4,14,15,c||'#e0c48a',1.5),
+ ball:(x,y)=>c_(x,y-2,6,'#fff','stroke="#333" stroke-width=".8"')+p_(`M${x-2} ${y-4}l3 0 1 3-2 2-3-2z`,'#333'),
+ racket:(x,y)=>l_(`M${x} ${y}l6 -10`,'#5d4037',2)+e_(x+9,y-16,5,7,'none','stroke="#333" stroke-width="1.4" transform="rotate(30 '+(x+9)+' '+(y-16)+')"'),
+ camera:(x,y)=>r_(x-7,y-6,14,10,'#222',2)+c_(x,y-1,3.2,'#607d8b','stroke="#ddd" stroke-width="1"'),
+ map:(x,y)=>r_(x-10,y-8,20,13,'#fff7d6',1,'stroke="#c9b98a" stroke-width=".6"')+l_(`M${x-7} ${y-4}q5 4 8 -2t6 3`,'#3a8f4e',1),
+ tray:(x,y)=>r_(x-11,y-2,22,3,'#795548',1)+r_(x-8,y-9,6,7,'#fff',1)+r_(x+2,y-9,6,7,'#ffcc80',1),
+ balloon:(x,y,c)=>l_(`M${x} ${y}L${x+2} ${y-36}`,'#777',.8)+e_(x+2,y-44,8,10,c||'#e53935'),
+ plate:(x,y)=>e_(x,y-2,9,3,'#fafafa','stroke="#bbb" stroke-width=".6"')+c_(x-2,y-4,2.5,'#e57373')+c_(x+3,y-4,2.5,'#81c784'),
+ flowers:(x,y)=>l_(`M${x} ${y}l-3 -10M${x} ${y}l0 -11M${x} ${y}l3 -10`,'#388e3c',1.2)+c_(x-3,y-11,2.6,'#e91e63')+c_(x,y-13,2.6,'#ffeb3b')+c_(x+3,y-11,2.6,'#ab47bc'),
+ drink:(x,y)=>r_(x-3,y-8,6,11,'#81d4fa',1,'opacity=".9"')+l_(`M${x+1} ${y-8}l2 -5`,'#e53935',1),
+ bottle:(x,y)=>r_(x-2.5,y-10,5,12,'#4fc3f7',1.5)+r_(x-1.2,y-13,2.4,3,'#1976d2'),
+ tablet:(x,y)=>r_(x-8,y-7,16,11,'#222',1.5)+r_(x-6.5,y-5.5,13,8,'#90caf9',1),
+ pen:(x,y)=>l_(`M${x} ${y}l4 -6`,'#1565c0',1.4),
+ sausage:(x,y)=>r_(x-7,y-5,14,6,'#f3d49a',3)+r_(x-8,y-4,16,3.5,'#b5532d',2),
+ shopbag:(x,y)=>l_(`M${x-3} ${y}l1 4M${x+3} ${y}l-1 4`,'#555',1.2)+r_(x-8,y+4,16,17,'#fff',1.5,'stroke="#bbb" stroke-width=".6"')+c_(x-3,y+5,3,'#e53935')+c_(x+2,y+4,3,'#8bc34a')+r_(x,y,2,6,'#f9a825'),
+ leash:(x,y)=>'',
+ suitcase:(x,y,c)=>l_(`M${x} ${y}L${x+6} ${y+16}`,'#555',1.4)+r_(x+1,y+16,16,22,c||'#1565c0',3)+r_(x+3,y+20,12,1.5,shade(c||'#1565c0',-.3)),
+ guitar:(x,y)=>`<g transform="rotate(-35 ${x} ${y})">${e_(x-6,y+2,9,7,'#b5651d')+e_(x+2,y+1,6,5,'#b5651d')+c_(x-3,y+1,2,'#3e2723')+r_(x+6,y-1,22,3,'#5d4037')}</g>`,
+ mic:(x,y)=>r_(x-1.2,y-3,2.4,10,'#333')+c_(x,y-5,3,'#9e9e9e'),
+ brush:(x,y)=>l_(`M${x} ${y}l8 -10`,'#8d6e63',2)+c_(x+9,y-11,2.5,'#e53935'),
+ trolley:(x,y)=>'',
+ umbrella:(x,y,c)=>l_(`M${x} ${y}L${x} ${y-34}`,'#333',1.4)+p_(`M${x-22} ${y-30}Q${x} ${y-58} ${x+22} ${y-30}Q${x+15} ${y-35} ${x+11} ${y-30}Q${x+5} ${y-35} ${x} ${y-30}Q${x-5} ${y-35} ${x-11} ${y-30}Q${x-15} ${y-35} ${x-22} ${y-30}Z`,c||'#1e88e5'),
+ skis:(x,y)=>'',
+ snowball:(x,y)=>c_(x,y-2,4,'#fff','stroke="#ccc" stroke-width=".6"'),
+ letter:(x,y)=>r_(x-7,y-5,14,9,'#fff',1,'stroke="#bbb" stroke-width=".6"')+l_(`M${x-7} ${y-5}l7 5 7 -5`,'#bbb',.6),
+ clipboard:(x,y)=>r_(x-6,y-9,12,15,'#a1887f',1)+r_(x-4.5,y-6,9,11,'#fff')+l_(`M${x-3} ${y-3}h6M${x-3} ${y}h6M${x-3} ${y+3}h4`,'#999',.7),
+ spatula:(x,y)=>l_(`M${x} ${y}l6 -12`,'#555',1.6)+r_(x+4,y-18,6,6,'#777',1),
+ pan:(x,y)=>e_(x+6,y-1,9,3.5,'#333')+l_(`M${x-3} ${y}l-8 2`,'#333',2),
+ knife:(x,y)=>l_(`M${x} ${y}l6 -4`,'#bbb',1.6),
+ watering:(x,y)=>r_(x,y-4,11,9,'#43a047',2)+l_(`M${x+11} ${y-2}l7 -6`,'#43a047',1.8),
+ controller:(x,y)=>r_(x-7,y-4,14,7,'#333',3)+c_(x+3,y-1,1.2,'#e53935')+c_(x-3,y-1,1.2,'#4caf50'),
+ popcorn:(x,y)=>p_(`M${x-5} ${y-9}L${x+5} ${y-9}L${x+3.5} ${y+4}L${x-3.5} ${y+4}Z`,'#e53935')+c_(x-3,y-10,2.5,'#fff8e1')+c_(x,y-11,2.5,'#fff8e1')+c_(x+3,y-10,2.5,'#fff8e1'),
+ ticket:(x,y)=>r_(x-6,y-4,12,7,'#ffd54f',1),
+ sign:(x,y,c,txt)=>l_(`M${x} ${y}L${x} ${y-30}`,'#6d4c41',1.6)+r_(x-16,y-48,32,18,'#fff',2,'stroke="#333" stroke-width=".8"')+t_(x,y-35,txt||'Hallo!',7)
+};
+
+/* ---------- people ---------- */
+function person(x,y,s,opts,r){
+ const o={a:'a',p:'st',acc:[]};
+ for(const k of opts){if(['c','t','a','o'].includes(k))o.a=k;else if(k==='f'||k==='m')o.g=k;else if(k[0]==='+')o.acc.push(k.slice(1));else if(k[0]==='=')o.held=k.slice(1);else if(k[0]==='#')o.top=k;else if(k[0]==='~')o.bot='#'+k.slice(1);else if(k==='ss'||k==='sh'||k==='sk')o[k]=1;else if(k.startsWith('hc:'))o.hc=k.slice(3);else if(k.startsWith('sk:'))o.skin=+k.slice(3);else if(k==='sit')o.sit=1;else o.p=k}
+ const pick=a=>a[Math.floor(r()*a.length)];
+ const g=o.g||(r()<.5?'f':'m'),age=o.a;
+ const sc=s*(age==='c'?.66:age==='t'?.9:1);
+ const sk=o.skin!=null?PAL.skin[o.skin]:pick(PAL.skin);
+ const hc=o.hc||(age==='o'?pick(['#bdbdbd','#e0e0e0','#9e9e9e']):pick(PAL.hair));
+ const top=o.top||pick(PAL.top),bot=o.bot||pick(PAL.bot),shoe=pick(['#222','#f5f5f5','#5d4037','#222']);
+ const hs=age==='o'&&g==='m'?(r()<.6?'bald':'short'):g==='f'?pick(['long','pony','bun','curly','long','bob']):pick(['short','short','curly','short','spiky']);
+ const skirt=o.sk||(g==='f'&&!o.sh&&r()<.25),P=o.p,sit=!!o.sit||P==='sit',swim=P==='swim';
+ const hip=sit?-26:-38,T=hip-30,H=T-12; // torso top, head centre
+ const hands={st:[-16,T+28,16,T+28],wk:[-18,T+25,17,T+27],run:[-19,T+8,19,T+20],wave:[-16,T+28,23,T-20],up:[-22,T-22,22,T-22],ph:[-5,T+15,5,T+15],hold:[-6,T+16,6,T+16],read:[-7,T+17,7,T+17],eat:[-16,T+28,4,T-3],point:[-16,T+28,33,T+1],carry:[-16,T+28,17,T+30],umb:[-16,T+28,9,T+4],sit:[-14,T+26,14,T+26],swim:[-24,T+18,24,T+18],clap:[-3,T+6,3,T+6],cook:[-10,T+20,12,T+18]};
+ const hp=hands[P]||hands.st;
+ let back='',body='',front='';
+ if(o.acc.includes('bp'))back+=r_(-15,T+3,30,25,shade(pick(PAL.top),-.25),6);
+ if(['long','bob'].includes(hs))back+=r_(-12.5,H-5,25,hs==='long'?26:15,hc,7);
+ if(hs==='pony')back+=e_(13,H+3,4,9,hc);
+ // legs
+ if(!swim){
+  const L=P==='wk'?[-3,hip,-10,-3,3,hip,10,-3]:P==='run'?[-3,hip,-14,-5,3,hip,13,-1]:sit?[-5,hip,-7,-3,5,hip,7,-3]:[-5,hip,-5,-3,5,hip,5,-3];
+  const leg=(a,b,c,d,col)=>l_(`M${a} ${b}L${c} ${d}`,col,7.5);
+  if(o.sh||skirt){body+=leg(L[0],L[1],L[2],L[3],sk)+leg(L[4],L[5],L[6],L[7],sk);if(o.sh)body+=leg(L[0],L[1],(L[0]+L[2])/2,(L[1]+L[3])/2-4,bot)+leg(L[4],L[5],(L[4]+L[6])/2,(L[5]+L[7])/2-4,bot)}
+  else body+=leg(L[0],L[1],L[2],L[3],bot)+leg(L[4],L[5],L[6],L[7],bot);
+  body+=e_(L[2]-1,L[3]+1,5,3,shoe)+e_(L[6]+1,L[7]+1,5,3,shoe);
+  if(skirt)body+=p_(`M-12 ${hip-4}L12 ${hip-4}L16 ${hip+14}L-16 ${hip+14}Z`,bot);
+ }
+ // torso
+ const coat=o.acc.includes('coat');
+ body+=r_(-13,T,26,(swim?22:hip-T+(coat?14:3)),top,8);
+ if(coat)body+=l_(`M0 ${T+6}V${hip+14}`,shade(top,-.3),1.2)+c_(-3,T+14,1,shade(top,-.4))+c_(-3,T+24,1,shade(top,-.4));
+ if(o.acc.includes('apron'))body+=r_(-10,T+8,20,hip-T+(sit?0:12),'#fafafa',3,'stroke="#ccc" stroke-width=".5"')+l_(`M-8 ${T+8}L-5 ${T}M8 ${T+8}L5 ${T}`,'#ccc',1);
+ if(o.acc.includes('bp'))body+=l_(`M-8 ${T+1}L-9 ${T+18}M8 ${T+1}L9 ${T+18}`,shade(top,-.35),2.2);
+ // arms
+ const arm=(sx,hx,hy)=>{const sy=T+6,mx=(sx+hx)/2,my=(sy+hy)/2;return o.ss?l_(`M${sx} ${sy}L${mx} ${my}`,top,6.5)+l_(`M${mx} ${my}L${hx} ${hy}`,sk,5.2):l_(`M${sx} ${sy}L${hx} ${hy}`,top,6.5)};
+ front+=arm(-10,hp[0],hp[1])+arm(10,hp[2],hp[3])+c_(hp[0],hp[1],3.4,sk)+c_(hp[2],hp[3],3.4,sk);
+ // head
+ let head=r_(-3,T-5,6,7,sk)+c_(-10.5,H+1,2.6,sk)+c_(10.5,H+1,2.6,sk)+c_(0,H,10.5,sk);
+ const cap=`M-11 ${H}Q-11.5 ${H-13} 0 ${H-13}Q11.5 ${H-13} 11 ${H}Q9 ${H-7} 0 ${H-8}Q-9 ${H-7} -11 ${H}Z`;
+ if(hs==='curly')head+=[[-9,-6],[-5,-11],[0,-13],[5,-11],[9,-6],[-10.5,-1],[10.5,-1]].map(([a,b])=>c_(a,H+b,4.8,hc)).join('');
+ else if(hs==='bald')head+=e_(-10,H-2,2.5,4,hc)+e_(10,H-2,2.5,4,hc);
+ else if(hs==='spiky')head+=p_(`M-11 ${H-1}L-9 ${H-14}L-5 ${H-10}L-2 ${H-16}L2 ${H-11}L6 ${H-15}L8 ${H-9}L11 ${H-1}Q0 ${H-9} -11 ${H-1}Z`,hc);
+ else head+=p_(cap,hc);
+ if(hs==='bun')head+=c_(0,H-14,5,hc);
+ // face
+ head+=c_(-3.8,H+.5,1.4,'#222')+c_(3.8,H+.5,1.4,'#222')+l_(`M-3 ${H+4.6}Q0 ${H+7.2} 3 ${H+4.6}`,'#8a3b2a',1.2);
+ if(age==='o')head+=l_(`M-6 ${H-4}h3M3 ${H-4}h3`,'#a1887f',.6);
+ const A=o.acc;
+ if(A.includes('gl'))head+=c_(-3.8,H+.5,3.2,'none','stroke="#222" stroke-width="1"')+c_(3.8,H+.5,3.2,'none','stroke="#222" stroke-width="1"')+l_(`M-.6 ${H+.5}h1.2`,'#222',1);
+ if(A.includes('cap')){const cc=pick(['#d32f2f','#1565c0','#212121','#2e7d32']);head+=p_(`M-11 ${H-3}Q0 ${H-19} 11 ${H-3}Z`,cc)+r_(-1,H-5,16,3,cc,1.5)}
+ if(A.includes('hat'))head+=e_(0,H-7,18,3.5,'#e8c97a')+p_(`M-9 ${H-7}Q0 ${H-22} 9 ${H-7}Z`,'#e8c97a')+r_(-9,H-10,18,2.5,'#c0392b');
+ if(A.includes('beanie')){const bc=pick(['#c62828','#283593','#00695c','#f9a825']);head+=p_(`M-11.5 ${H-2}Q0 ${H-22} 11.5 ${H-2}Z`,bc)+r_(-12,H-5,24,5,shade(bc,-.25),2)+c_(0,H-17,3.5,'#fff')}
+ if(A.includes('helm'))head+=p_(`M-12 ${H-1}Q0 ${H-22} 12 ${H-1}Z`,pick(['#ff7043','#29b6f6','#ffee58']));
+ if(A.includes('hp'))head+=l_(`M-11 ${H}Q0 ${H-22} 11 ${H}`,'#222',2.2)+r_(-14,H-3,5,8,'#222',2)+r_(9,H-3,5,8,'#222',2);
+ if(A.includes('scarf'))head+=r_(-9,T-3,18,6,pick(['#c62828','#f9a825','#3949ab']),3)+r_(3,T+2,5,12,'#c62828',2);
+ // held item
+ if(o.held){const [nm,arg]=o.held.split(':');const f=HELD[nm];if(f){const two=['phone','book','tablet','tray','map','camera','popcorn','clipboard','controller','guitar','plate','letter'].includes(nm);front+=two?f((hp[0]+hp[2])/2,(hp[1]+hp[3])/2,arg&&'#'+arg):f(hp[2],hp[3],arg&&'#'+arg,arg)}}
+ if(A.includes('ski'))body+=l_(`M-18 -1L26 -1M-14 3L30 3`,'#e53935',2.2)+l_(`M${hp[0]} ${hp[1]}L-24 2M${hp[2]} ${hp[3]}L24 2`,'#555',1.2);
+ let out=back+body+head+front;
+ if(swim)out=`<g clip-path="none">${out}</g>`;
+ return G(x,y,sc,out)}
+
+/* ---------- props ---------- */
+const tree=(x,y,s,r)=>G(x,y,s,r_(-4,-34,8,34,'#7a5634')+c_(0,-50,20,'#4f9a45')+c_(-13,-40,13,'#5fae52')+c_(12,-42,14,'#468c3e')+c_(4,-60,12,'#62b356'));
+const pine=(x,y,s,snow)=>G(x,y,s,r_(-3,-14,6,14,'#6d4c41')+p_('M-18 -12L0 -40L18 -12Z','#2e6b3a')+p_('M-14 -28L0 -54L14 -28Z','#357a43')+p_('M-10 -42L0 -64L10 -42Z','#3d8a4b')+(snow?p_('M-6 -52L0 -64L6 -52Q0 -55-6-52Z','#fff')+p_('M-12 -30Q0 -34 12 -30L9 -33Q0 -36-9-33Z','#fff'):''));
+const PROPS={
+ tree:(x,y,s)=>tree(x,y,s),
+ pine:(x,y,s,a)=>pine(x,y,s,a.includes('snow')),
+ bush:(x,y,s)=>G(x,y,s,c_(-10,-8,10,'#4f9a45')+c_(4,-11,12,'#5fae52')+c_(15,-6,8,'#468c3e')),
+ flowers:(x,y,s)=>G(x,y,s,[...Array(7)].map((_,i)=>l_(`M${i*6-18} 0v-9`,'#388e3c',1.4)+c_(i*6-18,-10,3,['#e91e63','#ffeb3b','#ab47bc','#ff7043'][i%4])).join('')),
+ bench:(x,y,s)=>G(x,y,s,r_(-34,-36,68,5,'#8d6e63',2)+r_(-34,-27,68,6,'#a1887f',2)+r_(-30,-21,4,21,'#555')+r_(26,-21,4,21,'#555')),
+ lamp:(x,y,s)=>G(x,y,s,r_(-2,-110,4,110,'#37474f')+r_(-8,-118,16,10,'#37474f',3)+r_(-6,-110,12,4,'#fff59d')),
+ table:(x,y,s,a)=>{const w=+(a.find(v=>/^\d+$/.test(v))||90);let top='';let cx=-w/2+12;
+  a.forEach(v=>{const at=()=>{const X=cx;cx+=Math.max(16,w/6);return X};
+   if(v==='plates')for(let i=0;i<3;i++)top+=HELD.plate(at(),-36);
+   if(v==='cups')for(let i=0;i<2;i++)top+=HELD.cup(at(),-37);
+   if(v==='cake'){const X=at()+6;top+=r_(X-14,-52,28,16,'#f8bbd0',3)+r_(X-14,-44,28,3,'#fff')+[-7,0,7].map(i=>r_(X+i-1,-60,2,8,'#ffd54f')+c_(X+i,-61,1.6,'#ff7043')).join('')}
+   if(v==='pizza')top+=e_(at()+6,-37,14,4,'#f4b350')+c_(cx-14,-38,1.8,'#c62828')+c_(cx-8,-37,1.8,'#c62828');
+   if(v==='laptop'){const X=at();top+=r_(X-11,-52,22,15,'#263238',1.5)+r_(X-9,-50,18,11,'#80deea')+r_(X-13,-37,26,2,'#455a64')}
+   if(v==='books'){const X=at();top+=r_(X-9,-41,18,4,'#1565c0')+r_(X-8,-45,16,4,'#c62828')+r_(X-9,-49,18,4,'#2e7d32')}
+   if(v==='bottle')top+=HELD.bottle(at(),-36);
+   if(v==='bread')top+=e_(at()+2,-39,10,4,'#c68642');
+   if(v==='fruit'){const X=at();top+=e_(X,-37,10,3,'#8d6e63')+c_(X-4,-41,3.5,'#e53935')+c_(X+3,-41,3.5,'#fbc02d')+c_(X,-44,3.5,'#7cb342')}
+   if(v==='paper'){const X=at();top+=r_(X-8,-38,16,2,'#fff')+HELD.pen(X+4,-38)}
+   if(v==='games'){const X=at();top+=r_(X-12,-39,24,3,'#a1887f')+c_(X-6,-41,2,'#e53935')+c_(X+4,-41,2,'#1e88e5')}
+   if(v==='glasses')for(let i=0;i<2;i++){const X=at();top+=r_(X-2.5,-45,5,9,'#b3e5fc',1,'opacity=".9"')}
+   if(v==='candle'){const X=at();top+=r_(X-2,-46,4,10,'#fff')+c_(X,-48,2,'#ffb300')}
+  });
+  const col=a.includes('white')?'#fafafa':a.includes('school')?'#c8a97e':'#8d6e63';
+  return G(x,y,s,(a.includes('cloth')?r_(-w/2,-36,w,14,'#fff',2,'stroke="#e0e0e0"')+r_(-w/2,-36,w,4,'#fafafa'):'')+r_(-w/2-2,-36,w+4,5,col,2)+r_(-w/2+3,-31,4,31,shade(col,-.3))+r_(w/2-7,-31,4,31,shade(col,-.3))+top)},
+ chair:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#8d6e63';return G(x,y,s,r_(-12,-64,24,40,c,4)+r_(-14,-28,28,5,shade(c,-.15),2)+r_(-12,-24,3,24,shade(c,-.35))+r_(9,-24,3,24,shade(c,-.35)))},
+ stool:(x,y,s)=>G(x,y,s,r_(-10,-30,20,5,'#455a64',2)+r_(-1.5,-26,3,26,'#90a4ae')),
+ sofa:(x,y,s,a)=>{const w=+(a.find(v=>/^\d+$/.test(v))||110),c=a.find(v=>v[0]==='#')||'#4d6b8a';return G(x,y,s,r_(-w/2,-62,w,34,shade(c,-.1),10)+r_(-w/2-10,-46,16,40,shade(c,-.2),7)+r_(w/2-6,-46,16,40,shade(c,-.2),7)+r_(-w/2+4,-32,w-8,24,c,6)+r_(-w/2,-8,w,6,shade(c,-.35)))},
+ sofaarm:(x,y,s,a)=>{const w=+(a.find(v=>/^\d+$/.test(v))||110),c=a.find(v=>v[0]==='#')||'#4d6b8a';return G(x,y,s,r_(-w/2-10,-46,16,40,shade(c,-.2),7)+r_(w/2-6,-46,16,40,shade(c,-.2),7)+r_(-w/2+4,-30,w-8,22,c,6)+r_(-w/2,-8,w,6,shade(c,-.35)))},
+ bed:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#7986cb';return G(x,y,s,r_(-60,-58,10,58,'#8d6e63',3)+r_(-56,-30,120,22,'#fff',4)+r_(-30,-34,94,26,c,6)+r_(-52,-42,22,12,'#fafafa',5)+r_(-56,-8,120,8,'#6d4c41'))},
+ desk:(x,y,s,a)=>PROPS.table(x,y,s,[...a,'school']),
+ counter:(x,y,s,a)=>{const w=+(a.find(v=>/^\d+$/.test(v))||140),c=a.find(v=>v[0]==='#')||'#6d4c41';let top='',cx=-w/2+16;
+  a.forEach(v=>{const at=()=>{const X=cx;cx+=28;return X};
+   if(v==='till'){const X=at();top+=r_(X-10,-66,20,12,'#455a64',2)+r_(X-7,-72,14,7,'#263238',1)+r_(X-5,-71,10,4,'#76ff03')}
+   if(v==='coffee'){const X=at();top+=r_(X-11,-80,22,26,'#9e9e9e',3)+r_(X-8,-76,16,6,'#424242')+r_(X-3,-62,6,6,'#fff')}
+   if(v==='cakes'){const X=at()+10;top+=r_(X-22,-72,44,18,'#e3f2fd',2,'opacity=".7" stroke="#90a4ae"')+r_(X-18,-63,10,7,'#f8bbd0',2)+r_(X-4,-63,10,7,'#8d6e63',2)+r_(X+9,-63,9,7,'#fff176',2);cx+=20}
+   if(v==='bread'){const X=at()+8;top+=e_(X-10,-58,9,4,'#c68642')+e_(X+8,-58,9,4,'#b5651d')+c_(X,-61,4,'#d7a86e');cx+=10}
+   if(v==='bell')top+=p_(`M${at()-5} -54Q${cx-28} -62 ${cx-23} -54Z`,'#ffca28');
+   if(v==='keys'){const X=at();top+=r_(X-8,-62,16,8,'#fff',1,'stroke="#999"')}
+   if(v==='medicine'){const X=at();top+=r_(X-8,-62,7,8,'#fff',1,'stroke="#999"')+r_(X+1,-64,7,10,'#ef5350',1)}
+   if(v==='screen'){const X=at();top+=r_(X-9,-74,18,14,'#263238',1.5)+r_(X-7,-72,14,10,'#4fc3f7')+r_(X-1,-60,2,6,'#555')}
+   if(v==='ice'){const X=at()+12;top+=r_(X-26,-66,52,12,'#b3e5fc',2,'opacity=".8"')+['#f8bbd0','#fff59d','#a5d6a7','#8d6e63','#fff'].map((cc,i)=>e_(X-20+i*10,-60,4,3,cc)).join('');cx+=24}
+   if(v==='popcorn')top+=HELD.popcorn(at(),-58);
+  });
+  return G(x,y,s,`<g transform="translate(0 10)">${top}</g>`+r_(-w/2,-44,w,44,c,2)+r_(-w/2-3,-46,w+6,6,shade(c,.25),2)+r_(-w/2+8,-34,w-16,1.5,shade(c,-.2)))},
+ stall:(x,y,s,a)=>{const k=a[0]||'fruit',c=a.find(v=>v[0]==='#')||'#c62828';let goods='';
+  const pal={fruit:['#e53935','#fbc02d','#7cb342','#ff9800'],veg:['#43a047','#ff7043','#8d6e63','#d32f2f'],flowers:['#e91e63','#ffeb3b','#ab47bc','#ff7043'],bread:['#c68642','#b5651d','#d7a86e','#a0522d'],xmas:['#e53935','#fbc02d','#43a047','#fff'],cheese:['#ffe082','#ffd54f','#fff176','#ffecb3']}[k]||['#e53935','#fbc02d','#7cb342','#ff9800'];
+  for(let i=0;i<10;i++)goods+=c_(-38+i*8.5,-42,4.4,pal[i%4])+c_(-34+i*8,-49,4,pal[(i+2)%4]);
+  const lab={fruit:'Obst',veg:'Gemüse',flowers:'Blumen',bread:'Brot',xmas:'Glühwein',cheese:'Käse',sausage:'Würstchen'}[k]||'';
+  const stripes=[...Array(6)].map((_,i)=>r_(-50+i*16.6,-86,8.3,16,'#fff')).join('');
+  return G(x,y,s,r_(-46,-80,3,80,'#6d4c41')+r_(43,-80,3,80,'#6d4c41')+r_(-50,-86,100,16,c)+stripes+p_('M-50 -70h100l-4 6h-92z',shade(c,-.25))+r_(-46,-38,92,38,'#a1887f',2)+r_(-48,-40,96,6,'#8d6e63',2)+goods+(lab?r_(-18,-30,36,12,'#fffde7',2)+t_(0,-21,lab,8,'#333'):''))},
+ parasol:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#e53935';return G(x,y,s,r_(-1.5,-82,3,82,'#eee')+p_('M-40 -76Q0 -112 40 -76Z',c)+p_('M-27 -79Q0 -110 -13 -78Z','#fff',' opacity=".5"')+p_('M13 -78Q0 -110 27 -79Z','#fff',' opacity=".5"'))},
+ towel:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#1e88e5';return G(x,y,s,`<g transform="skewX(-25)">${r_(-26,-8,52,10,c,2)+r_(-26,-5,52,3,'#fff')}</g>`)},
+ sandcastle:(x,y,s)=>G(x,y,s,r_(-16,-18,32,18,'#e0b56a',2)+r_(-12,-30,10,12,'#e0b56a')+r_(4,-30,10,12,'#e0b56a')+l_('M9 -30V-40','#555',1)+p_('M9 -40l8 3-8 3z','#e53935')+r_(-28,-6,10,6,'#ef5350',1)),
+ ball:(x,y,s)=>G(x,y,s,HELD.ball(0,-4)),
+ beachball:(x,y,s)=>G(x,y,s,c_(0,-9,9,'#fff')+p_('M0 -18A9 9 0 0 1 9 -9L0 -9Z','#e53935')+p_('M0 0A9 9 0 0 1 -9 -9L0 -9Z','#1e88e5')+p_('M-9 -9A9 9 0 0 1 0 -18L0 -9Z','#fdd835')),
+ dog:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#a0522d',f=a.includes('l')?-1:1;return G(x,y,s,`<g transform="scale(${f} 1)">${r_(-16,-22,30,13,c,6)+r_(-14,-12,4,12,c)+r_(-4,-12,4,12,c)+r_(4,-12,4,12,c)+r_(10,-12,4,12,c)+l_('M-15 -18q-8 -6 -6 -12',c,3)+c_(17,-26,8,c)+e_(22,-23,5,3.5,shade(c,.2))+c_(25,-24,1.6,'#222')+c_(18,-28,1.3,'#222')+e_(12,-26,3,6,shade(c,-.35))}</g>`)},
+ cat:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#ff9800';return G(x,y,s,e_(0,-8,11,8,c)+c_(9,-17,6.5,c)+p_('M4 -21l2 -7 3 5zM10 -22l4 -6 1 7z',c)+c_(7,-17,1,'#222')+c_(11,-17,1,'#222')+l_('M-10 -8q-10 -2 -8 -14',c,2.5))},
+ duck:(x,y,s)=>G(x,y,s,e_(0,-5,9,5,'#fafafa')+c_(7,-12,4.5,'#2e7d32')+p_('M11 -12l5 1-5 2z','#ffa000')),
+ cow:(x,y,s)=>G(x,y,s,r_(-24,-34,44,22,'#fafafa',8)+c_(-10,-26,5,'#222')+c_(6,-20,4,'#222')+r_(-20,-14,5,14,'#eee')+r_(-6,-14,5,14,'#eee')+r_(6,-14,5,14,'#eee')+r_(14,-14,5,14,'#eee')+r_(18,-40,14,14,'#fafafa',5)+e_(25,-28,7,4,'#f8bbd0')+c_(22,-36,1.4,'#222')+c_(29,-36,1.4,'#222')),
+ sheep:(x,y,s)=>G(x,y,s,[-12,-6,0,6,12].map(i=>c_(i,-18,7,'#f5f5f5')).join('')+c_(16,-20,5,'#424242')+r_(-10,-10,3,10,'#424242')+r_(8,-10,3,10,'#424242')),
+ horse:(x,y,s)=>G(x,y,s,r_(-26,-46,46,20,'#8d5524',9)+r_(-22,-28,5,28,'#6d4423')+r_(-10,-28,5,28,'#6d4423')+r_(6,-28,5,28,'#6d4423')+r_(14,-28,5,28,'#6d4423')+p_('M12 -44L26 -66L34 -62L24 -40Z','#8d5524')+e_(32,-62,8,5,'#8d5524')+l_('M-26 -42q-8 8 -6 18','#3e2723',3)+l_('M14 -50L24 -66','#3e2723',3)),
+ bike:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#1e88e5';return G(x,y,s,c_(-18,-12,12,'none','stroke="#333" stroke-width="2.5"')+c_(20,-12,12,'none','stroke="#333" stroke-width="2.5"')+l_('M-18 -12L-4 -32L14 -32L20 -12M-4 -32L2 -12L-18 -12M2 -12L14 -32M-6 -36h8M14 -32l-2 -8h6',c,2.6))},
+ car:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#1976d2',f=a.includes('l')?-1:1;return G(x,y,s,`<g transform="scale(${f} 1)">${p_('M-44 -14L-42 -30Q-38 -34 -26 -35L-16 -50Q-12 -54 4 -54L18 -54Q26 -54 32 -42L40 -36Q46 -34 46 -26L46 -14Z',c)+p_('M-12 -48L-4 -48L-4 -36L-20 -36ZM0 -48L16 -48Q22 -48 26 -38L0 -38Z','#b3e5fc')+c_(-26,-12,9,'#222')+c_(-26,-12,4,'#bbb')+c_(28,-12,9,'#222')+c_(28,-12,4,'#bbb')+r_(40,-30,6,4,'#fff59d')}</g>`)},
+ bus:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#f9a825',txt=a.find(v=>/^[A-ZÄÖÜ0-9]/.test(v))||'Bahnhof';return G(x,y,s,r_(-90,-80,180,68,c,8)+[...Array(6)].map((_,i)=>r_(-80+i*26,-70,22,24,'#b3e5fc',2)).join('')+r_(66,-70,18,52,'#90caf9',2)+r_(-86,-34,172,4,shade(c,-.25))+r_(-60,-92,90,12,'#212121',2)+t_(-15,-83,'22 '+txt.replace(/_/g,' '),9,'#ffeb3b')+c_(-56,-12,11,'#222')+c_(-56,-12,5,'#9e9e9e')+c_(54,-12,11,'#222')+c_(54,-12,5,'#9e9e9e'))},
+ tram:(x,y,s)=>G(x,y,s,r_(-110,-86,220,72,'#e53935',10)+[...Array(7)].map((_,i)=>r_(-100+i*30,-74,24,28,'#b3e5fc',2)).join('')+r_(-110,-38,220,6,'#fff')+l_('M-20 -86L0 -106L20 -86','#333',1.5)),
+ tent:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#ff7043';return G(x,y,s,p_('M-40 0L0 -52L40 0Z',c)+p_('M-4 0L0 -46L8 0Z',shade(c,-.35))+l_('M0 -52v-8','#555',1.5)+l_('M-40 0l-8 4M40 0l8 4','#777',1))},
+ fire:(x,y,s)=>G(x,y,s,l_('M-14 -2L14 -8M-14 -8L14 -2','#6d4c41',4)+p_('M-8 -6Q-10 -22 0 -32Q-2 -20 8 -18Q10 -10 4 -6Z','#ff7043')+p_('M-3 -6Q-4 -16 2 -22Q2 -12 6 -10Q5 -6 2 -6Z','#ffd54f')),
+ bbq:(x,y,s)=>G(x,y,s,p_('M-22 -40h44q-4 18 -22 18t-22 -18z','#333')+l_('M-14 -26L-20 0M14 -26L20 0','#333',2)+HELD.sausage(-8,-42)+HELD.sausage(8,-42)+l_('M-6 -50q3 -6 0 -12M6 -50q3 -6 0 -12','#bbb',1.2,'opacity=".7"')),
+ blanket:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#e53935';return G(x,y,s,`<g transform="skewX(-30)">${r_(-40,-12,80,14,'#fff',2)+[...Array(5)].map((_,i)=>r_(-40+i*16,-12,8,14,c,0,'opacity=".8"')).join('')}</g>`+r_(18,-24,18,13,'#a1887f',2)+l_('M20 -24q7 -10 14 0','#6d4c41',1.5))},
+ goal:(x,y,s)=>G(x,y,s,r_(-50,-46,100,46,'none',0,'stroke="#fff" stroke-width="3.5"')+[...Array(9)].map((_,i)=>l_(`M${-50+i*12.5} -46V0`,'#fff',.6,'opacity=".7"')).join('')+[...Array(4)].map((_,i)=>l_(`M-50 ${-36+i*10}H50`,'#fff',.6,'opacity=".7"')).join('')),
+ net:(x,y,s)=>G(x,y,s,r_(-2,-44,3,44,'#555')+r_(117,-44,3,44,'#555')+r_(0,-42,118,18,'none',0,'stroke="#fff" stroke-width="1"')+[...Array(12)].map((_,i)=>l_(`M${i*10} -42v18`,'#fff',.6)).join('')),
+ hoop:(x,y,s)=>G(x,y,s,r_(-2,-130,4,130,'#757575')+r_(-20,-140,40,26,'#fff',1,'stroke="#e53935" stroke-width="1.5"')+e_(0,-112,9,2.5,'none','stroke="#ff5722" stroke-width="2"')),
+ sign:(x,y,s,a)=>{const txt=a.join(' ').replace(/_/g,' ');const w=Math.max(40,txt.length*6.4+14);return G(x,y,s,r_(-2,-70,4,70,'#5d4037')+r_(-w/2,-92,w,22,'#fff',3,'stroke="#2e7d32" stroke-width="1.5"')+t_(0,-77,txt,10,'#1b5e20'))},
+ board:(x,y,s,a)=>{const lines=a.join(' ').split('/').map(v=>v.replace(/_/g,' '));return G(x,y,s,r_(-70,-150,140,74,'#fdfdfd',3,'stroke="#90a4ae" stroke-width="3"')+lines.map((v,i)=>t_(0,-128+i*16,v,11,['#1565c0','#c62828','#2e7d32','#333'][i%4],'font-family="Comic Sans MS,cursive"')).join(''))},
+ tv:(x,y,s,a)=>G(x,y,s,r_(-40,-98,80,50,'#212121',3)+r_(-37,-95,74,44,a.includes('football')?'#43a047':'#4fc3f7')+(a.includes('football')?c_(0,-73,4,'#fff')+l_('M0 -95v44','#fff',1):c_(-12,-74,7,'#fff59d'))+r_(-46,-48,92,48,'#6d4c41',2)),
+ shelf:(x,y,s,a)=>{let b='';const r=rng('shelf'+x);for(let row=0;row<3;row++){let X=-38;while(X<34){const w=4+r()*5,h=14+r()*8;b+=r_(X,-30-row*30-h,w,h,PAL.top[Math.floor(r()*15)]);X+=w+1}}return G(x,y,s,r_(-42,-100,84,100,'#8d6e63',2)+r_(-40,-96,80,92,'#6d4c41')+b+[0,1,2].map(i=>r_(-42,-32-i*30,84,4,'#a1887f')).join(''))},
+ plant:(x,y,s)=>G(x,y,s,p_('M-9 0L-11 -18H11L9 0Z','#d84315')+l_('M0 -18Q-14 -34 -10 -46M0 -18Q4 -40 0 -52M0 -18Q14 -30 14 -42','#388e3c',3)+e_(-10,-46,5,8,'#43a047')+e_(0,-52,5,8,'#4caf50')+e_(14,-42,5,8,'#43a047')),
+ snowman:(x,y,s)=>G(x,y,s,c_(0,-14,14,'#fff','stroke="#cfd8dc"')+c_(0,-38,10,'#fff','stroke="#cfd8dc"')+c_(-3,-40,1.4,'#222')+c_(3,-40,1.4,'#222')+p_('M0 -37l8 2-8 2z','#ff7043')+r_(-8,-54,16,6,'#222')+r_(-5,-64,10,11,'#222')+r_(-9,-30,18,4,'#e53935',2)),
+ sled:(x,y,s)=>G(x,y,s,r_(-20,-12,40,5,'#c62828',2)+l_('M-22 -2H22Q28 -2 28 -8','#555',2)+l_('M-14 -7v5M14 -7v5','#555',1.5)),
+ xmastree:(x,y,s)=>G(x,y,s,r_(-5,-14,10,14,'#6d4c41')+p_('M-34 -12L0 -60L34 -12Z','#2e7d32')+p_('M-26 -40L0 -84L26 -40Z','#388e3c')+p_('M-18 -66L0 -104L18 -66Z','#43a047')+[[-14,-24,'#e53935'],[10,-30,'#fbc02d'],[-6,-52,'#1e88e5'],[8,-62,'#e53935'],[0,-86,'#fbc02d'],[18,-18,'#1e88e5']].map(([a,b,cc])=>c_(a,b,3,cc)).join('')+p_('M0 -114l3 7 7 0-6 4 2 7-6-4-6 4 2-7-6-4 7 0z','#ffd600')),
+ drums:(x,y,s)=>G(x,y,s,r_(-20,-34,40,28,'#c62828',4)+e_(0,-34,20,5,'#eee')+e_(-30,-50,12,3,'#fbc02d')+l_('M-30 -50V0','#999',1.5)+r_(14,-24,22,18,'#c62828',3)+e_(25,-24,11,3,'#eee')),
+ keyboard:(x,y,s)=>G(x,y,s,r_(-34,-44,68,10,'#212121',2)+[...Array(14)].map((_,i)=>r_(-32+i*4.6,-42,3.8,6,'#fff')).join('')+l_('M-26 -34L-30 0M26 -34L30 0','#555',2)),
+ micstand:(x,y,s)=>G(x,y,s,l_('M0 0V-70M-10 0H10','#555',2)+r_(-2,-80,4,10,'#333')+c_(0,-82,3.5,'#9e9e9e')),
+ amp:(x,y,s)=>G(x,y,s,r_(-16,-34,32,34,'#212121',3)+c_(0,-16,10,'#424242')+r_(-12,-31,24,4,'#e0e0e0')),
+ suitcase:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#5c6bc0';return G(x,y,s,r_(-12,-34,24,34,c,4)+r_(-5,-40,10,7,'none',2,'stroke="#333" stroke-width="2"')+c_(-7,1,2,'#222')+c_(7,1,2,'#222'))},
+ trolley:(x,y,s)=>G(x,y,s,r_(-20,-40,40,26,'none',2,'stroke="#90a4ae" stroke-width="2"')+[...Array(5)].map((_,i)=>l_(`M${-16+i*8} -40v26`,'#90a4ae',1)).join('')+l_('M-20 -40l-8 -10','#90a4ae',2)+c_(-14,-6,4,'#333')+c_(14,-6,4,'#333')+c_(-8,-46,5,'#e53935')+c_(4,-46,5,'#8bc34a')+r_(-2,-52,10,10,'#ffb74d')),
+ shelfshop:(x,y,s,a)=>{let b='';const r=rng('ss'+x);for(let row=0;row<4;row++)for(let i=0;i<9;i++)b+=r_(-44+i*10,-22-row*26-12,8,12,PAL.top[Math.floor(r()*15)],1);return G(x,y,s,r_(-48,-120,96,120,'#eceff1',2)+b+[0,1,2,3].map(i=>r_(-48,-22-i*26,96,3,'#b0bec5')).join('')+(a[0]?r_(-a.join(' ').length*3.3-8,-138,a.join(' ').length*6.6+16,16,'#43a047',3)+t_(0,-126,a.join(' ').replace(/_/g,' '),10,'#fff'):''))},
+ rail:(x,y,s)=>{let b='';const cols=['#e53935','#1e88e5','#fdd835','#43a047','#8e24aa','#fb8c00','#f5f5f5','#00acc1'];for(let i=0;i<8;i++)b+=p_(`M${-44+i*11} -96h9l3 8-2 30h-11l-2-30z`,cols[i]);return G(x,y,s,l_('M-50 -100H50M-48 -100V0M48 -100V0','#9e9e9e',2.5)+b)},
+ mirror:(x,y,s)=>G(x,y,s,r_(-16,-110,32,108,'#cfd8dc',4,'stroke="#8d6e63" stroke-width="3"')+l_('M-8 -90l12 -12M-6 -70l14 -14','#fff',2,'opacity=".7"')),
+ couch:(x,y,s)=>G(x,y,s,r_(-46,-34,92,14,'#80cbc4',4)+r_(-46,-20,4,20,'#999')+r_(42,-20,4,20,'#999')+r_(-46,-44,16,12,'#fff',4)),
+ swing:(x,y,s)=>G(x,y,s,l_('M-40 0L-30 -90H30L40 0','#795548',3)+l_('M-10 -90V-30M10 -90V-30','#999',1.2)+r_(-14,-30,28,4,'#e53935',1)),
+ slide:(x,y,s)=>G(x,y,s,l_('M-30 0V-60M-20 0V-60','#1e88e5',3)+l_('M-30 -12h10M-30 -24h10M-30 -36h10M-30 -48h10','#1e88e5',2)+p_('M-20 -62L-14 -62L40 -2L32 0Z','#fdd835')),
+ fountain:(x,y,s)=>G(x,y,s,e_(0,-6,40,10,'#90a4ae')+e_(0,-10,36,7,'#4fc3f7')+r_(-4,-40,8,32,'#b0bec5')+l_('M0 -40Q-16 -56 -24 -16M0 -40Q16 -56 24 -16','#81d4fa',2)),
+ boat:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#fafafa';return G(x,y,s,p_('M-40 -14H40L30 0H-30Z',c)+l_('M0 -14V-70','#555',2)+p_('M2 -68L30 -20H2Z','#fff','stroke="#ccc"')+p_('M-2 -60L-26 -20H-2Z','#e3f2fd'))},
+ kayak:(x,y,s)=>G(x,y,s,e_(0,-4,34,5,'#ff7043')),
+ cart:(x,y,s)=>PROPS.trolley(x,y,s),
+ couchexam:(x,y,s)=>PROPS.couch(x,y,s),
+ easel:(x,y,s)=>G(x,y,s,l_('M-20 0L0 -90L20 0M0 -90V0','#8d6e63',3)+r_(-24,-84,48,40,'#fff',1,'stroke="#ccc"')+c_(-8,-68,7,'#ffb74d')+p_('M-20 -50l14 -12 10 8 12 -10 6 14z','#66bb6a')),
+ piano:(x,y,s)=>G(x,y,s,r_(-46,-80,92,80,'#3e2723',3)+r_(-42,-46,84,10,'#fff')+[...Array(12)].map((_,i)=>r_(-40+i*7,-46,3.5,6,'#222')).join('')),
+ stage:(x,y,s)=>G(x,y,s,r_(-200,-30,400,30,'#4e342e')),
+ crowd:(x,y,s,a)=>{const r=rng('crowd'+x);let b='';for(let i=0;i<22;i++){const X=-200+i*19+r()*6,c=PAL.top[Math.floor(r()*15)];b+=r_(X-8,-28,16,28,c,6)+c_(X,-34,7,PAL.skin[Math.floor(r()*6)])+c_(X,-38,6.5,PAL.hair[Math.floor(r()*7)],'clip-path="none"')+(r()<.4?l_(`M${X+6} -24l8 -26`,PAL.skin[2],4):'')}return G(x,y,s,b)},
+ window:(x,y,s,a)=>G(x,y,s,r_(-40,-120,80,64,a.includes('night')?'#1a237e':'#bbdefb',2,'stroke="#fff" stroke-width="5"')+l_('M0 -120v64M-40 -88h80','#fff',3)),
+ suitcases:(x,y,s)=>PROPS.suitcase(x,y,s,['#e53935'])+PROPS.suitcase(x+26*s,y,s,['#1e88e5']),
+ snow:(x,y,s)=>'',
+ deckchair:(x,y,s,a)=>{const c=a.find(v=>v[0]==='#')||'#1e88e5';return G(x,y,s,l_('M-20 0L10 -40M20 0L-10 -26','#8d6e63',2.5)+p_('M10 -40L-12 -28L-2 -24L18 -36Z',c))},
+ lockers:(x,y,s)=>G(x,y,s,[...Array(6)].map((_,i)=>r_(-60+i*20,-110,19,110,['#1e88e5','#1976d2'][i%2],1)+r_(-56+i*20,-60,4,10,'#bbdefb')).join('')),
+ globe:(x,y,s)=>G(x,y,s,c_(0,-22,12,'#4fc3f7')+p_('M-6 -30q6 4 4 10t6 6','#66bb6a')+l_('M0 -10V0M-8 0H8','#555',2)),
+ skilift:(x,y,s)=>G(x,y,s,l_('M-200 -150L200 -200','#555',1.2)+r_(-4,-150,8,150,'#757575')),
+ flag:(x,y,s)=>G(x,y,s,l_('M0 0V-80','#777',2)+r_(0,-80,30,7,'#222')+r_(0,-73,30,7,'#dd0000')+r_(0,-66,30,7,'#ffce00'))
+};
+PROPS.p=(x,y,s,a,r)=>person(x,y,s,a,r);
+
+/* ---------- backgrounds ---------- */
+const SKY={sun:['#8fcbef','#e3f4fc'],cloud:['#aebbc6','#dfe6eb'],rain:['#7d8b97','#b8c3cb'],snow:['#c3d0da','#eef2f5'],night:['#0f1838','#2e3b6b'],eve:['#f29a5b','#fde3b9']};
+function sky(w){const [a,b]=SKY[w]||SKY.sun;let s=`<defs><linearGradient id="sky-${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`+r_(0,0,400,260,`url(#sky-${w})`);
+ if(w==='sun')s+=c_(345,38,20,'#ffe082')+c_(345,38,28,'#fff59d','opacity=".35"');
+ if(w==='eve')s+=c_(320,120,26,'#ffcc80');
+ if(w==='night')s+=c_(340,40,14,'#fff9c4')+c_(334,36,13,'#2a3766')+[[40,30],[90,60],[150,25],[210,50],[270,22],[380,70],[20,80]].map(([x,y])=>c_(x,y,1.3,'#fff')).join('');
+ if(w!=='night'&&w!=='eve'){const cc=w==='sun'?'#fff':w==='rain'?'#9aa5ae':'#e8edf0';s+=[[60,40,1],[200,26,.8],[290,60,.6]].map(([x,y,k])=>G(x,y,k,e_(0,0,26,10,cc)+e_(-14,4,16,8,cc)+e_(16,3,18,9,cc)+e_(4,-7,14,9,cc))).join('')}
+ return s}
+const win=(x,y,w,h,night)=>r_(x,y,w,h,night?'#ffe082':'#bbdefb',1,'stroke="#fff" stroke-width="1.5"')+l_(`M${x+w/2} ${y}v${h}`,'#fff',1);
+function fachwerk(x,base,w,h,c,night,sign){let s=r_(x,base-h,w,h,c)+p_(`M${x-4} ${base-h}L${x+w/2} ${base-h-w*.45}L${x+w+4} ${base-h}Z`,'#a1442c');
+ s+=l_(`M${x} ${base-h*.5}H${x+w}M${x+w*.33} ${base-h}V${base}M${x+w*.66} ${base-h}V${base}M${x} ${base-h}L${x+w*.33} ${base-h*.5+base*0}`,'#5d4037',2.2);
+ for(let i=0;i<3;i++)s+=win(x+6+i*w/3,base-h+8,w/3-12,h*.3-6,night);
+ if(sign){s+=r_(x+4,base-h*.48,w-8,16,'#fffde7',2,'stroke="#5d4037" stroke-width="1"')+t_(x+w/2,base-h*.48+12,sign,10,'#5d4037');s+=r_(x+w*.35,base-h*.3+4,w*.3,h*.3-4,'#5d4037',2)+win(x+8,base-h*.3+6,w*.25,h*.22,night)+win(x+w*.7,base-h*.3+6,w*.22,h*.22,night)}
+ else for(let i=0;i<3;i++)s+=win(x+6+i*w/3,base-h*.45,w/3-12,h*.25,night);
+ return s}
+function townRow(r,night,signs,base=175){let s='',x=-6;const cols=['#f3e5ab','#ffccbc','#d7ccc8','#c5e1a5','#b3e5fc','#f8bbd0','#fff3e0'];let i=0;
+ while(x<400){const w=70+r()*24,h=86+r()*30;s+=fachwerk(x,base,w,h,cols[Math.floor(r()*cols.length)],night,signs[i++%signs.length]);x+=w+2}
+ return s}
+const floorTiles=(y,c1,c2)=>r_(0,y,400,260-y,c1)+[...Array(8)].map((_,i)=>l_(`M${i*56-20} 260L${200+(i*56-200)*.45} ${y}`,c2,1)).join('')+[...Array(4)].map((_,i)=>l_(`M0 ${y+10+i*i*8}H400`,c2,1)).join('');
+const wall=(c,y=150)=>r_(0,0,400,y,c)+r_(0,y-6,400,6,shade(c,-.15));
+const BG={
+ park:(w,r)=>sky(w)+p_('M0 140Q100 118 200 134T400 128V260H0Z','#8bc66b')+[20,70,140,250,310,370].map((x,i)=>G(x,140,.55+(i%2)*.1,c_(0,-30,18,'#4f8f45')+r_(-3,-14,6,14,'#6d4c41'))).join('')+r_(0,150,400,110,w==='snow'?'#f4f7f9':'#7cc15a')+p_('M0 214Q200 186 400 206L400 222Q200 204 0 232Z',w==='snow'?'#dfe6ea':'#e9dbb7')+[...Array(18)].map((_,i)=>l_(`M${(i*53)%400} ${160+(i*37)%90}l2 -5 2 5`,'#5e9e46',1.2)).join(''),
+ beach:(w,r)=>sky(w)+r_(0,128,400,54,'#2f86c9')+r_(0,128,400,6,'#1f6fa8')+[...Array(10)].map((_,i)=>l_(`M${i*44} ${142+(i%3)*10}q6 -4 12 0t12 0`,'#bfe3f7',1.2)).join('')+G(120,140,.5,PROPS.boat(0,0,1,[]))+p_('M0 178Q200 168 400 176V260H0Z','#f2d79b')+p_('M0 178Q200 168 400 176V184Q200 176 0 186Z','#fff',' opacity=".6"')+[...Array(12)].map((_,i)=>c_((i*71)%400,200+(i*29)%55,1.6,'#fff8e1')).join(''),
+ street:(w,r,a)=>sky(w)+townRow(r,w==='night',a.length?a:['Bäckerei','Apotheke','Café','Buchladen','Blumen','Bank'])+r_(0,175,400,85,'#cfc8bd')+[...Array(9)].map((_,i)=>l_(`M${i*50} 175L${i*58-30} 260`,'#bcb4a8',1)).join('')+[0,1,2,3].map(i=>l_(`M0 ${186+i*i*6}H400`,'#bcb4a8',1)).join(''),
+ road:(w,r,a)=>sky(w)+townRow(r,w==='night',a.length?a:['Bäckerei','Post','Café','Kiosk'])+r_(0,175,400,40,'#cfc8bd')+r_(0,212,400,48,'#5b5f66')+r_(0,212,400,3,'#999')+[...Array(7)].map((_,i)=>r_(i*64,234,32,3,'#fff')).join(''),
+ market:(w,r,a)=>{let s=sky(w)+townRow(r,w==='night',a.length?a:['Café','Metzgerei','Bäckerei'],170);s+=r_(150,40,100,130,'#e0c9a6')+p_('M146 40L200 0L254 40Z','#8d3b2a')+r_(186,-6,28,60,'#e0c9a6')+c_(200,22,9,'#fff','stroke="#333"')+l_('M200 22v-6M200 22h4','#333',1.2)+r_(185,120,30,50,'#6d4c41',2)+t_(200,108,'Rathaus',11,'#5d4037')+r_(0,170,400,90,w==='snow'?'#eef2f5':'#bfb6aa');for(let i=0;i<60;i++)s+=e_((i*67)%400,176+(i*13)%84,6,2.5,'#a89f92','opacity=".5"');return s},
+ station:(w,r)=>sky(w)+r_(0,0,400,34,'#546e7a')+[...Array(9)].map((_,i)=>l_(`M${i*50} 34L${i*50+25} 0`,'#455a64',3)).join('')+r_(0,96,400,74,'#eceff1')+r_(0,120,400,10,'#e53935')+[...Array(9)].map((_,i)=>r_(10+i*44,104,34,22,'#455a64',3)).join('')+r_(0,150,400,6,'#90a4ae')+r_(0,166,400,94,'#b0bec5')+r_(0,172,400,5,'#fdd835')+r_(40,40,4,40,'#455a64')+r_(18,44,48,22,'#1565c0',2)+t_(42,59,'Gleis 4',11,'#fff')+r_(300,38,4,30,'#455a64')+c_(302,74,11,'#fff','stroke="#333" stroke-width="2"')+l_('M302 74v-7M302 74h5','#333',1.5)+r_(320,40,70,46,'#212121',2)+t_(355,53,'Abfahrt',9,'#ffd54f')+t_(355,66,'10:15 Berlin',7,'#fff')+t_(355,78,'10:42 Köln',7,'#fff'),
+ airport:(w,r)=>wall('#eceff1',160)+r_(14,20,372,110,'#a7d8f5',2)+p_('M14 110Q200 96 386 104V130H14Z','#90a4ae')+G(250,80,.9,p_('M-70 0Q-70 -8 -50 -8H60Q76 -8 80 0Q76 6 60 6H-50Q-70 6 -70 0Z','#fafafa')+p_('M-10 -6L20 -40H30L14 -6Z','#e0e0e0')+p_('M-62 -6L-70 -26H-60L-46 -6Z','#e53935'))+[...Array(6)].map((_,i)=>l_(`M${14+i*74} 20v110`,'#cfd8dc',4)).join('')+r_(20,6,120,40,'#212121',2)+t_(80,20,'Abflug',10,'#ffd54f')+t_(80,32,'LH 900 London',7,'#fff')+t_(80,42,'OS 112 Wien',7,'#fff')+floorTiles(160,'#e0e0e0','#cfcfcf'),
+ mountain:(w,r)=>{const sn=w==='snow';return sky(w)+p_('M-20 160L70 50L130 120L200 30L280 120L340 60L420 160Z','#7e8fa3')+p_('M50 74L70 50L90 74L80 70L70 78Z','#fff')+p_('M178 58L200 30L222 58L210 54L200 62L190 54Z','#fff')+p_('M322 80L340 60L358 80L348 76Z','#fff')+r_(0,150,400,110,sn?'#f7f9fa':'#8bc66b')+[20,60,330,380].map(x=>pine(x,160,.7,sn)).join('')},
+ lake:(w,r)=>sky(w)+p_('M0 130Q80 100 160 120T320 110T400 118V150H0Z','#4f8f45')+[...Array(14)].map((_,i)=>pine(i*30+8,140,.45)).join('')+r_(0,140,400,44,'#4a90c2')+[...Array(8)].map((_,i)=>l_(`M${i*52+10} ${152+(i%3)*9}h18`,'#bfe3f7',1.2)).join('')+r_(0,180,400,80,'#7cc15a')+[...Array(10)].map((_,i)=>l_(`M${i*40+4} 184v-14M${i*40+8} 184v-10`,'#5e8f3e',1.5)).join(''),
+ forest:(w,r)=>sky(w)+r_(0,0,400,150,'#cfe8c4','opacity=".4"')+[...Array(16)].map((_,i)=>pine((i*29+7)%400,150+(i%3)*4,.8+(i%4)*.12,w==='snow')).join('')+r_(0,150,400,110,w==='snow'?'#f7f9fa':'#6aa84f')+p_('M150 260Q190 200 210 150H226Q220 200 260 260Z',w==='snow'?'#e3e8ec':'#c8b28e')+G(300,190,.8,PROPS.sign(0,0,1,['Wanderweg_→'])),
+ farm:(w,r)=>sky(w)+p_('M0 120Q120 90 240 116T400 108V170H0Z','#b5d36b')+[...Array(6)].map((_,i)=>l_(`M${i*70} 122Q${i*70+60} 112 ${i*70+120} 124`,'#9cbf55',2)).join('')+r_(250,86,90,70,'#b71c1c')+p_('M244 86L295 50L346 86Z','#7f0000')+r_(282,116,26,40,'#5d1010')+l_('M282 116l26 40M308 116l-26 40','#fff',2)+r_(0,156,400,104,'#7cc15a')+[...Array(12)].map((_,i)=>r_(i*34,168,4,28,'#a1887f')).join('')+r_(0,174,400,4,'#a1887f')+r_(0,186,400,4,'#a1887f'),
+ castle:(w,r)=>sky(w)+p_('M0 150Q100 70 210 90T400 120V180H0Z','#6aa84f')+G(200,96,1,r_(-50,-50,100,50,'#b0a99f')+r_(-60,-74,26,74,'#a59e94')+r_(34,-74,26,74,'#a59e94')+p_('M-64 -74L-47 -100L-30 -74Z','#5d6d7e')+p_('M30 -74L47 -100L64 -74Z','#5d6d7e')+[...Array(5)].map((_,i)=>r_(-46+i*20,-58,10,8,'#b0a99f')).join('')+r_(-10,-30,20,30,'#5d4037',10)+win(-40,-40,10,14)+win(30,-40,10,14))+r_(0,176,400,30,'#4a90c2')+r_(80,160,240,8,'#a1887f')+[100,160,220,280].map(x=>p_(`M${x} 168q20 30 40 0`,'#a1887f')).join('')+r_(0,206,400,54,'#c8bfb3'),
+ stadium:(w,r)=>{let s=sky(w)+p_('M0 30L400 30L400 130L0 130Z','#455a64');const rr=rng('stad');for(let i=0;i<220;i++)s+=c_((i*19)%400+rr()*8,38+Math.floor(i/22)*9,3,PAL.top[Math.floor(rr()*15)]);return s+r_(0,130,400,130,'#4caf50')+[...Array(6)].map((_,i)=>r_(i*70,130,35,130,'#43a047')).join('')+l_('M0 200H400M200 130V260','#fff',2)+e_(200,200,40,14,'none','stroke="#fff" stroke-width="2"')},
+ pool:(w,r)=>sky(w)+[...Array(8)].map((_,i)=>tree(i*56+20,140,.7)).join('')+r_(0,140,400,20,'#e0e0e0')+r_(0,160,400,58,'#29b6f6')+[...Array(4)].map((_,i)=>l_(`M0 ${170+i*13}H400`,i%2?'#fff':'#e53935',1.6,'stroke-dasharray="6 4"')).join('')+[...Array(6)].map((_,i)=>l_(`M${i*70} ${166+(i%2)*20}q8 -3 16 0`,'#b3e5fc',1.2)).join('')+r_(0,218,400,42,'#eceff1')+[...Array(10)].map((_,i)=>l_(`M${i*40} 218V260`,'#cfd8dc',1)).join(''),
+ garden:(w,r)=>sky(w)+r_(0,20,400,140,'#efe1c6')+win(30,50,60,50,w==='night')+win(300,50,60,50,w==='night')+r_(150,70,60,90,'#6d4c41',2)+r_(0,140,400,22,'#a1887f')+[...Array(20)].map((_,i)=>r_(i*20,128,14,34,'#c49a6c',2)).join('')+r_(0,160,400,100,'#7cc15a')+G(60,170,.6,PROPS.flowers(0,0,1))+G(340,170,.6,PROPS.flowers(0,0,1)),
+ kitchen:(w,r)=>wall('#e8f1ec',160)+[...Array(10)].map((_,i)=>l_(`M0 ${92+i*7}H400`,'#d5e4dc',1)).join('')+r_(20,12,150,52,'#f5f5f5',2,'stroke="#ccc"')+r_(94,12,1,52,'#ccc')+win(200,20,90,60,w==='night')+r_(320,30,64,130,'#eceff1',4,'stroke="#b0bec5"')+r_(324,90,4,20,'#90a4ae')+r_(30,92,60,4,'#9e9e9e')+[0,1,2].map(i=>r_(34+i*18,70,10,22,['#e57373','#64b5f6','#81c784'][i],2)).join('')+floorTiles(160,'#d7ccc8','#bcaaa4'),
+ living:(w,r)=>wall('#f3e6d3',160)+win(160,20,110,80,w==='night')+r_(150,16,12,96,'#c62828',3)+r_(268,16,12,96,'#c62828',3)+r_(30,30,44,34,'#fff',1,'stroke="#8d6e63" stroke-width="3"')+p_('M34 60l12-14 8 8 8-10 10 16z','#66bb6a')+r_(310,26,50,36,'#fff',1,'stroke="#8d6e63" stroke-width="3"')+c_(335,44,9,'#ffb74d')+r_(0,160,400,100,'#b98e64')+[...Array(8)].map((_,i)=>l_(`M0 ${168+i*12}H400`,'#a67c52',1)).join('')+e_(200,222,130,26,'#9575cd','opacity=".55"'),
+ bedroom:(w,r)=>wall('#dfe7f5',160)+win(250,24,90,70,w==='night')+r_(40,26,50,64,'#ff7043',2)+t_(65,52,'Rock',10,'#fff')+t_(65,70,'Tour',10,'#fff')+r_(110,40,40,30,'#26a69a',2)+r_(0,160,400,100,'#a1887f')+e_(200,230,120,22,'#4db6ac','opacity=".5"'),
+ classroom:(w,r)=>wall('#f3efe3',160)+r_(60,22,210,96,'#fafafa',2,'stroke="#90a4ae" stroke-width="4"')+t_(165,48,'Deutsch – Montag',13,'#1565c0','font-family="Comic Sans MS,cursive"')+t_(165,70,'Hausaufgaben:',11,'#c62828','font-family="Comic Sans MS,cursive"')+t_(165,88,'Seite 42, Übung 3',11,'#333','font-family="Comic Sans MS,cursive"')+c_(310,40,14,'#fff','stroke="#333" stroke-width="2"')+l_('M310 40v-9M310 40h6','#333',1.5)+r_(290,70,90,60,'#bbdefb',2,'stroke="#fff" stroke-width="4"')+r_(10,30,40,54,'#fff3e0',2)+t_(30,48,'Die',8,'#333')+t_(30,60,'Farben',8,'#333')+[...Array(4)].map((_,i)=>c_(18+i*8,74,3,['#e53935','#1e88e5','#fdd835','#43a047'][i])).join('')+floorTiles(160,'#d7ccc8','#c4b6ad'),
+ library:(w,r)=>{let s=wall('#efe6d8',160);for(let i=0;i<5;i++)s+=PROPS.shelf(40+i*80,160,1.05,[]);return s+r_(0,160,400,100,'#c5cae9')+r_(150,6,100,22,'#2e7d32',3)+t_(200,22,'Bibliothek',13,'#fff')},
+ cafe:(w,r)=>wall('#f6e3cf',160)+r_(20,20,120,80,'#3e2723',4)+t_(80,38,'Speisekarte',11,'#fff')+t_(80,56,'Kaffee  2,80 €',9,'#ffe0b2')+t_(80,70,'Kuchen  3,50 €',9,'#ffe0b2')+t_(80,84,'Eis  2,00 €',9,'#ffe0b2')+win(220,24,150,90,w==='night')+[180,260,340].map(x=>l_(`M${x} 0v20`,'#333',1)+p_(`M${x-12} 30L${x+12} 30L${x+6} 20H${x-6}Z`,'#ffb300')).join('')+floorTiles(160,'#efebe9','#d7ccc8'),
+ restaurant:(w,r)=>wall('#7b3f2b',160)+r_(0,100,400,60,'#5d2c1f')+[40,140,250,340].map(x=>r_(x,30,46,36,'#ffe0b2',1,'stroke="#c9a227" stroke-width="3"')).join('')+r_(160,4,80,18,'#3e2723',2)+t_(200,18,'Restaurant',11,'#ffe082')+r_(0,160,400,100,'#4e342e')+[...Array(6)].map((_,i)=>l_(`M0 ${170+i*16}H400`,'#5d4037',1)).join(''),
+ shop:(w,r)=>wall('#fbe9e7',160)+r_(130,10,140,24,'#c62828',3)+t_(200,27,'Angebot – 30 %',13,'#fff')+PROPS.rail(80,160,.95)+PROPS.rail(320,160,.95)+PROPS.mirror(200,160,.8)+r_(0,160,400,100,'#eceff1')+[...Array(8)].map((_,i)=>l_(`M${i*56} 160V260`,'#dfe3e6',1)).join(''),
+ supermarket:(w,r)=>wall('#f1f8e9',160)+PROPS.shelfshop(70,160,1.1,['Obst_&_Gemüse'])+PROPS.shelfshop(200,160,1.1,['Getränke'])+PROPS.shelfshop(330,160,1.1,['Brot'])+floorTiles(160,'#eeeeee','#dcdcdc'),
+ doctor:(w,r)=>wall('#e0f2f1',160)+r_(30,20,50,70,'#fff',2,'stroke="#999"')+[...Array(5)].map((_,i)=>t_(55,36+i*12,['E','F P','T O Z','L P E D','P E C F D'][i],10-i,'#222')).join('')+r_(120,24,80,54,'#fff',2)+t_(160,42,'Gesund',11,'#2e7d32')+t_(160,58,'leben!',11,'#2e7d32')+c_(160,68,4,'#e53935')+win(260,24,110,74,w==='night')+r_(0,160,400,100,'#cfd8dc')+[...Array(8)].map((_,i)=>l_(`M${i*56} 160V260`,'#b0bec5',1)).join(''),
+ gym:(w,r)=>r_(0,0,400,160,'#d7b98e')+[...Array(20)].map((_,i)=>l_(`M${i*20} 0V160`,'#c9a877',1)).join('')+[...Array(8)].map((_,i)=>l_(`M${300+i*10} 30V150`,'#8d6e63',3)).join('')+l_('M300 40H372M300 80H372M300 120H372','#8d6e63',2)+G(60,160,.9,PROPS.hoop(0,0,1))+r_(0,160,400,100,'#e3b778')+l_('M0 220H400M200 160V260','#e53935',2)+e_(200,222,46,14,'none','stroke="#1565c0" stroke-width="2"'),
+ office:(w,r)=>wall('#eceff1',160)+win(30,20,140,90,w==='night')+r_(220,24,140,80,'#fff',2,'stroke="#90a4ae" stroke-width="3"')+[0,1,2,3].map(i=>r_(240+i*28,90-[20,36,30,54][i],18,[20,36,30,54][i],['#42a5f5','#66bb6a','#ffa726','#ef5350'][i])).join('')+G(380,160,.8,PROPS.plant(0,0,1))+r_(0,160,400,100,'#b0bec5'),
+ cinema:(w,r)=>wall('#1a1a2e',160)+[30,110,290,370].map((x,i)=>r_(x-26,20,52,74,['#c62828','#283593','#00695c','#6a1b9a'][i],2,'stroke="#ffd54f" stroke-width="2"')+t_(x,60,['Action','Liebe','Krimi','Horror'][i],8,'#fff')).join('')+r_(150,14,100,26,'#ffd54f',3)+t_(200,32,'KINO',15,'#1a1a2e')+r_(0,160,400,100,'#7b1f2b')+[...Array(6)].map((_,i)=>l_(`M0 ${170+i*16}H400`,'#6a1a25',1)).join(''),
+ concert:(w,r)=>r_(0,0,400,260,'#120c2e')+[60,160,240,340].map((x,i)=>p_(`M${x} 0L${x-50} 170H${x+50}Z`,['#e91e63','#00e5ff','#ffeb3b','#76ff03'][i],'opacity=".18"')+c_(x,4,6,'#fff')).join('')+r_(0,150,400,24,'#2d2250')+r_(0,174,400,86,'#1a1340'),
+ hotel:(w,r)=>wall('#f5ecd7',160)+r_(140,14,120,24,'#5d4037',3)+t_(200,31,'Rezeption',13,'#ffe082')+r_(280,40,90,64,'#8d6e63',2)+[...Array(12)].map((_,i)=>c_(292+(i%6)*14,56+Math.floor(i/6)*24,3,'#ffd54f')+r_(291+(i%6)*14,60+Math.floor(i/6)*24,2,8,'#ffd54f')).join('')+c_(60,50,18,'#fff','stroke="#8d6e63" stroke-width="3"')+t_(60,54,'Wien',8,'#333')+G(30,160,.9,PROPS.plant(0,0,1))+floorTiles(160,'#d7ccc8','#bcaaa4'),
+ canteen:(w,r)=>wall('#fff8e1',160)+r_(20,20,180,60,'#ffe0b2',3)+t_(110,40,'Heute:',11,'#bf360c')+t_(110,56,'Nudeln mit Tomatensoße',9,'#333')+t_(110,70,'Salat · Obst',9,'#333')+win(240,20,130,80,w==='night')+floorTiles(160,'#e0e0e0','#cfcfcf'),
+ music:(w,r)=>wall('#ede7f6',160)+r_(40,30,60,40,'#fff',2)+t_(70,54,'♪ ♫ ♪',14,'#5e35b1')+win(250,24,110,74,w==='night')+r_(0,160,400,100,'#b39ddb')+r_(0,160,400,100,'#8d6e63','opacity=".6"'),
+ room:(w,r)=>wall('#eceff1',160)+win(150,24,100,70,w==='night')+r_(0,160,400,100,'#a1887f'),
+ snowtown:(w,r,a)=>BG.market('snow',r,a)
+};
+
+function weatherOver(w){
+ if(w==='rain')return [...Array(70)].map((_,i)=>l_(`M${(i*37)%400} ${(i*53)%240}l-5 12`,'#e3f2fd',1,'opacity=".7"')).join('');
+ if(w==='snow')return [...Array(60)].map((_,i)=>c_((i*41)%400,(i*67)%250,1.8+(i%3)*.6,'#fff')).join('');
+ if(w==='night')return r_(0,0,400,260,'#0d1b4a','opacity=".22"');
+ return ''}
+
+function drawScene(spec){
+ const [bg,w,items]=spec.split('|');const r=rng(spec);
+ const [bgName,...bgArgs]=bg.split(' ');
+ const inside=!['park','beach','street','road','market','station','mountain','lake','forest','farm','castle','stadium','pool','garden','snowtown'].includes(bgName);
+ let svg=(BG[bgName]||BG.room)(inside&&w!=='night'?w:w,r,bgArgs.map(v=>v.replace(/_/g,' ')));
+ if(bgName==='street'||bgName==='market'||bgName==='road'||bgName==='forest'||bgName==='mountain'||bgName==='park'){if(w==='snow')svg+=r_(0,172,400,6,'#fff','opacity=".9"')}
+ const EX={park:.15,beach:.35,street:.2,road:.25,market:.12,station:.1,lake:.4,forest:.2,mountain:.2,snowtown:.12};
+ if(EX[bgName]!=null){const er=rng('x'+spec);
+  if(w!=='rain'&&w!=='night')for(let i=0;i<3;i++){const bx=40+er()*320,by=20+er()*50;svg+=l_(`M${bx-5} ${by}q5 -4 5 0q0 -4 5 0`,'#37474f',1.1)}
+  const n=2+Math.floor(er()*2);
+  for(let i=0;i<n;i++){const d=EX[bgName]+er()*.25,x=20+er()*360,o=[['a','t','o','c'][Math.floor(er()*4)],['wk','st','ph','wave','carry','wk'][Math.floor(er()*6)]];
+   if(w==='rain'){o.push('umb','=umbrella:'+['1e88e5','e53935','fdd835','333333'][Math.floor(er()*4)],'+coat')}
+   else if(w==='snow')o.push('+beanie','+coat');else if(w==='sun'&&er()<.5)o.push('ss');
+   if(o[1]==='carry')o.push('=shopbag');if(bgName==='beach'&&w==='sun')o.push('sh','ss');
+   svg+=person(x,168+36*d,.62+.19*d,o,er)}}
+ const list=(items||'').split(';').map(s=>s.trim()).filter(Boolean).map((s,i)=>{const [n,x,d,...a]=s.split(/\s+/);return{n,x:+x,d:+d,a,i}}).sort((A,B)=>A.d-B.d||A.i-B.i);
+ for(const it of list){const y=168+36*it.d,s=.62+.19*it.d,f=PROPS[it.n];if(f)svg+=f(it.x,y,s,it.a,r)}
+ if(!inside||w==='rain'||w==='snow')svg+=inside?'':weatherOver(w);
+ return svg}
+
+/* ===== Content: original practice material in the style of Pearson Edexcel GCSE German (1GN0) Higher ===== */
+const THEMES={pw:'My personal world',lw:'Lifestyle and wellbeing',nb:'My neighbourhood',mt:'Media and technology',sf:'Studying and my future',tt:'Travel and tourism'};
+
+/* Read aloud: theme | passage | likes question | opinion question */
+const RA=`pw|Meine Familie ist ziemlich groß, weil meine Eltern geschieden sind und beide wieder geheiratet haben. Ich wohne unter der Woche bei meiner Mutter und am Wochenende bei meinem Vater. Das ist manchmal anstrengend, aber ich habe jetzt drei kleine Geschwister. Ich würde gern mehr Zeit allein mit meinem Vater verbringen.|Was machst du gern mit deiner Familie?|Was ist deine Meinung zu großen Familien?
+pw|Ich verstehe mich meistens gut mit meinem älteren Bruder, obwohl er manchmal ziemlich launisch ist. Wir spielen zusammen Computerspiele oder gehen am Samstag ins Schwimmbad. Meine beste Freundin heißt Lena und sie ist immer ehrlich und hilfsbereit. Ohne meine Familie und meine Freunde würde ich mich oft wirklich einsam fühlen.|Was machst du gern mit deinen Freunden?|Was ist deine Meinung zu Geschwistern?
+pw|Meine beste Freundin wohnt seit einem Jahr in Hamburg, und ich vermisse sie wirklich sehr. Zum Glück telefonieren wir fast jeden Abend und schicken uns lustige Fotos. In den Sommerferien besuche ich sie für eine ganze Woche. Ich finde, dass echte Freundschaft auch über eine lange Distanz gut funktionieren kann.|Wie bleibst du gern mit deinen Freunden in Kontakt?|Was ist deine Meinung zu Freundschaften im Internet?
+pw|Bei uns ist Weihnachten das wichtigste Fest des Jahres. Am Heiligabend kommt die ganze Familie zu uns nach Hause, und wir essen zusammen Kartoffelsalat mit heißen Würstchen. Danach singen wir Lieder und packen endlich die Geschenke aus. Wenn ich älter bin, möchte ich Weihnachten einmal in einem anderen Land feiern.|Welches Fest feierst du am liebsten?|Was ist deine Meinung zu teuren Geschenken?
+pw|Mein Opa ist achtzig Jahre alt, aber er ist noch sehr aktiv und lustig. Jeden Sonntag gehen wir zusammen im Park spazieren und füttern die Enten. Er erzählt mir oft spannende Geschichten aus seiner Kindheit auf dem Bauernhof in Bayern. Ich glaube, dass junge Leute viel von älteren Menschen lernen können.|Was machst du gern mit deinen Großeltern?|Was ist deine Meinung zu Altersheimen?
+pw|Ich streite mich manchmal mit meinen Eltern, weil ich abends länger mit Freunden ausgehen möchte. Sie sagen, dass ich um zehn Uhr zu Hause sein muss. Meistens finden wir aber einen Kompromiss, und ich darf am Samstag später kommen. Ich wäre gern ein bisschen unabhängiger, aber ich verstehe auch ihre Sorgen.|Was gefällt dir an deinen Eltern?|Was ist deine Meinung zu Regeln zu Hause?
+pw|Wir haben einen kleinen Hund, der Bruno heißt und sehr verspielt ist. Jeden Morgen vor der Schule gehe ich mit ihm spazieren, auch wenn es regnet. Mein Bruder ist leider allergisch gegen Katzen, deshalb haben wir keine Katze. Wenn ich ein eigenes Haus hätte, würde ich viele verschiedene Tiere haben.|Welche Tiere magst du am liebsten?|Was ist deine Meinung zu Haustieren in der Stadt?
+pw|In meiner Freizeit spiele ich Gitarre in einer kleinen Band mit drei Freunden. Wir proben jeden Freitag nach der Schule in der Garage von Jonas, und manchmal beschweren sich die Nachbarn. Unsere Musik ist ziemlich laut, aber ich finde sie toll. Ich würde gern eines Tages auf einem großen Festival spielen.|Welche Musik hörst du gern?|Was ist deine Meinung zu Musikunterricht in der Schule?
+lw|Ich versuche, mich jeden Tag gesund zu ernähren, aber das ist nicht immer leicht. Nach der Schule esse ich oft Obst oder Joghurt statt Schokolade. Am Wochenende gehe ich mit meiner Schwester im Wald joggen, weil die frische Luft gut für die Seele ist. Wenn ich mehr Zeit hätte, würde ich auch einem Sportverein beitreten.|Was machst du gern, um fit zu bleiben?|Was ist deine Meinung zu Fast Food?
+lw|Seit zwei Jahren spiele ich Handball in einem Verein, und wir trainieren dreimal pro Woche in der Sporthalle. Unsere Mannschaft ist nicht die beste in der Liga, aber wir haben viel Spaß zusammen. Nach dem Training bin ich immer müde, aber auch glücklich. Ohne Sport würde ich mich viel gestresster fühlen.|Welchen Sport siehst du gern im Fernsehen?|Was ist deine Meinung zu Sport in der Schule?
+lw|Vor Prüfungen bin ich oft nervös und kann schlecht schlafen. Meine Mutter sagt, dass ich regelmäßig Pausen machen und genug Wasser trinken soll. Manchmal hilft es mir, ruhige Musik zu hören oder mit dem Hund im Park spazieren zu gehen. Ich würde gern lernen, wie man richtig meditiert, weil das entspannend ist.|Was machst du gern, wenn du gestresst bist?|Was ist deine Meinung zu Hausaufgaben am Wochenende?
+lw|Mein Vater ist Vegetarier, und deshalb essen wir zu Hause selten Fleisch. Ich koche gern mit ihm, besonders Gemüsesuppe oder Nudeln mit frischer Tomatensoße. Meine Freunde finden das ein bisschen komisch, aber mir schmeckt es sehr gut. Vielleicht würde ich auch vegetarisch leben, wenn ich nicht so gern Würstchen essen würde.|Was isst du am liebsten?|Was ist deine Meinung zu vegetarischem Essen?
+lw|Ich finde es wichtig, jeden Tag genug zu schlafen, aber das ist nicht immer leicht. Oft bleibe ich zu lange wach, weil ich noch Nachrichten auf dem Handy lese. Am nächsten Morgen bin ich dann müde und schlecht gelaunt. Ich sollte das Handy wirklich früher ausmachen und lieber ein Buch lesen.|Was machst du gern am Abend?|Was ist deine Meinung zu Kaffee für Jugendliche?
+lw|Rauchen finde ich total ekelhaft, und zum Glück raucht niemand in meiner Familie. Leider rauchen einige Jugendliche an meiner Schule in der Pause heimlich E-Zigaretten. Sie denken, dass es cool ist, aber es ist sehr schlecht für die Lunge und das Herz. Ich würde nie anfangen, weil ich gesund bleiben möchte.|Was machst du gern, um gesund zu bleiben?|Was ist deine Meinung zu Alkohol?
+lw|Jeden Samstag fahre ich mit meiner Tante Rad, meistens am Fluss entlang. Wir fahren ungefähr zwanzig Kilometer und machen unterwegs ein Picknick am Wasser. Radfahren ist gut für die Gesundheit und auch für die Umwelt. Wenn das Wetter besser wäre, würde ich jeden Tag mit dem Rad zur Schule fahren.|Was machst du gern draußen?|Was ist deine Meinung zu Fitnessstudios?
+lw|Wenn ich erkältet bin, bleibe ich meistens im Bett und trinke viel heißen Tee mit Honig. Meine Oma bringt mir oft Hühnersuppe, weil sie glaubt, dass das hilft. Ich gehe nicht gern zum Arzt, weil ich immer lange warten muss. Ich hätte lieber eine Ärztin, die auch abends Termine hat.|Was trinkst du am liebsten?|Was ist deine Meinung zum Essen in der Schulkantine?
+lw|Meine Schwester macht jeden Morgen Yoga im Wohnzimmer, bevor sie zur Arbeit fährt. Sie sagt, dass sie danach ruhiger und konzentrierter ist. Ich mache manchmal mit, aber ich finde die Übungen ziemlich schwierig. Ich würde lieber tanzen, weil das mehr Spaß macht und man dabei laute Musik mit Freunden hören kann.|Was gefällt dir an Sport?|Was ist deine Meinung zu Tanzen?
+nb|Ich wohne in einer kleinen Stadt im Norden, nicht weit vom Meer. Es gibt einen schönen Park, ein Kino und viele gemütliche Cafés, aber für junge Leute ist abends wenig los. Der Verkehr in der Stadtmitte ist leider oft schrecklich. Ich würde gern mehr Radwege und ein modernes Jugendzentrum sehen.|Was machst du gern in deiner Stadt?|Was ist deine Meinung zu öffentlichen Verkehrsmitteln?
+nb|Unsere Wohnung liegt im dritten Stock eines alten Hauses in der Stadtmitte. Wir haben keinen Garten, aber einen kleinen Balkon mit vielen bunten Blumen. Mein Zimmer ist ziemlich klein, doch es ist gemütlich und hell. Ich würde gern in einem Haus auf dem Land wohnen, wo es ruhiger und grüner ist.|Was gefällt dir an deinem Zimmer?|Was ist deine Meinung zum Leben in einer Wohnung?
+nb|In meinem Dorf gibt es nur eine Bäckerei, eine alte Kirche und eine kleine Grundschule. Es ist sehr ruhig, und jeder kennt jeden. Für junge Leute ist das manchmal langweilig, weil der Bus nur zweimal pro Stunde in die Stadt fährt. Trotzdem möchte ich später nicht in einer großen Stadt wohnen.|Was machst du gern am Wochenende in deiner Gegend?|Was ist deine Meinung zum Leben auf dem Land?
+nb|In unserer Straße trennen alle Nachbarn ihren Müll sorgfältig in verschiedene Tonnen. Ich bringe auch alte Flaschen zum Container und kaufe Obst und Gemüse ohne Plastik. Leider fahren noch viele Leute mit dem Auto, auch für kurze Strecken zum Supermarkt. Die Stadt sollte mehr Elektrobusse und sichere Radwege für alle bauen.|Was machst du gern für die Umwelt?|Was ist deine Meinung zu Plastiktüten?
+nb|Am Samstag helfe ich im Sommer oft auf dem Markt am Rathausplatz. Meine Nachbarin verkauft dort frisches Obst und Gemüse von ihrem eigenen Bauernhof. Die Atmosphäre ist toll, weil viele Leute plaudern und Straßenmusiker spielen. Ich würde gern selbst einen kleinen Stand mit selbstgemachten Kuchen haben, aber das ist leider ziemlich teuer.|Wo kaufst du gern ein?|Was ist deine Meinung zu großen Einkaufszentren?
+nb|In meiner Stadt gibt es leider viele Obdachlose, besonders in der Nähe vom Bahnhof. Im Winter verteilt eine Gruppe von Freiwilligen warmes Essen, Kaffee und Decken. Meine Mutter und ich helfen dort einmal im Monat am Wochenende. Ich finde, dass die Regierung wirklich viel mehr für diese Menschen tun sollte.|Was machst du gern, um anderen zu helfen?|Was ist deine Meinung zu freiwilliger Arbeit?
+nb|Mein Lieblingsort in der Stadt ist die alte Bibliothek neben dem Schloss. Dort ist es immer schön ruhig, und man kann kostenlos Bücher und Filme ausleihen. Nach der Schule mache ich dort oft meine Hausaufgaben mit Freunden aus meiner Klasse. Ich wäre sehr traurig, wenn die Bibliothek eines Tages schließen müsste.|Was ist dein Lieblingsort in deiner Stadt?|Was ist deine Meinung zu Bibliotheken?
+nb|Unsere Stadt liegt in den Bergen, und im Winter kommen viele Touristen zum Skifahren. Dann sind die Straßen voll und die Hotels ausgebucht. Für die Geschäfte ist das gut, aber für die Einwohner ist es manchmal anstrengend. Im Sommer gehe ich am liebsten mit meiner Familie in den Wäldern wandern.|Was machst du gern im Winter?|Was ist deine Meinung zu Touristen in deiner Gegend?
+mt|Mein Handy ist für mich sehr wichtig, weil ich damit mit meinen Freunden in Kontakt bleibe. Abends sehe ich mir oft lustige Videos an oder höre Musik im Bett. Meine Eltern finden, dass ich zu viel Zeit online verbringe. Vielleicht würde ich besser schlafen, wenn ich das Handy früher ausschalten würde.|Was siehst du gern im Internet?|Was ist deine Meinung zu sozialen Medien?
+mt|Ich spiele gern Computerspiele, besonders abends online mit meinen Freunden. Am liebsten spiele ich Abenteuerspiele, weil sie spannend sind und gute Geschichten haben. Meine Eltern erlauben mir aber nur zwei Stunden pro Tag, auch am Wochenende. Ich würde gern später Spiele programmieren und vielleicht meine eigene kleine Firma in Berlin gründen.|Welche Spiele spielst du gern?|Was ist deine Meinung zu gewalttätigen Computerspielen?
+mt|Am Freitagabend sieht meine Familie oft zusammen einen Film im Wohnzimmer. Mein Vater mag spannende Krimis, aber meine Schwester und ich sehen lieber lustige Komödien. Meistens streiten wir uns eine halbe Stunde, bevor wir uns entscheiden. Ins Kino gehe ich selten, weil die Karten heutzutage so teuer sind und ich wenig Geld habe.|Was für Filme siehst du gern?|Was ist deine Meinung zu Streamingdiensten?
+mt|Soziale Medien benutze ich jeden Tag, aber ich poste selten Fotos von mir selbst. Ich folge lieber Accounts über Tiere, Kochen und Fußball, weil sie lustig sind. Manche Influencer zeigen ein perfektes Leben, das nicht echt ist. Ich glaube, dass junge Leute deshalb oft unzufrieden mit sich selbst und ihrem Körper sind.|Was siehst du gern in den sozialen Medien?|Was ist deine Meinung zu Influencern?
+mt|Ich lese sehr gern, aber lieber auf meinem Tablet als in einem richtigen Buch. Am liebsten lese ich Fantasy-Romane mit Drachen und Zauberern, besonders im Winter. Meine Lehrerin sagt, dass gedruckte Bücher besser für die Augen sind. Wenn ich mehr Zeit hätte, würde ich selbst eine spannende Geschichte über Tiere schreiben.|Was liest du gern?|Was ist deine Meinung zu E-Books?
+mt|Musik ist für mich sehr wichtig, und ich höre fast den ganzen Tag Musik. Auf dem Schulweg trage ich im Bus immer meine neuen Kopfhörer. Meine Lieblingsband kommt aus Berlin und singt auf Deutsch und Englisch über Liebe und Freundschaft. Nächsten Sommer möchte ich unbedingt mit meiner besten Freundin eines ihrer Konzerte besuchen.|Welche Musik magst du am liebsten?|Was ist deine Meinung zu teuren Konzertkarten?
+mt|Mein Bruder verbringt jeden Abend Stunden im Internet und spricht kaum mit uns. Er sagt, dass er dort für die Schule lernt, aber meistens sieht er nur lustige Videos. Ich finde das schade, weil wir uns beim Abendessen kaum noch unterhalten. Vielleicht sollten wir ab und zu handyfreie Abende in der Familie einführen.|Was machst du gern online?|Was ist deine Meinung zu handyfreien Tagen?
+mt|In unserer Schule benutzen wir im Unterricht fast jeden Tag Tablets und Laptops. Das finde ich praktisch, weil wir Informationen schnell finden und zusammen Projekte machen können. Manchmal funktioniert das Internet aber nicht, und dann ist die Stunde total chaotisch. Ich würde trotzdem nicht ohne Technologie lernen wollen, weil sie das Lernen interessanter macht.|Was gefällt dir an Technologie?|Was ist deine Meinung zu Robotern?
+sf|In der Schule lerne ich am liebsten Fremdsprachen, weil ich später im Ausland arbeiten möchte. Mathe finde ich dagegen ziemlich schwierig, obwohl unser Lehrer sehr geduldig ist. Wir haben jeden Tag viele Hausaufgaben, und manchmal bin ich total gestresst. Nach den Prüfungen würde ich gern ein Jahr in der Schweiz verbringen.|Welches Fach findest du am interessantesten?|Was ist deine Meinung zu Schuluniformen?
+sf|Unsere Schule ist ziemlich modern und hat ein großes Schwimmbad und eine tolle Bibliothek. Der Unterricht beginnt um acht Uhr und endet um halb drei. In der Mittagspause esse ich mit meinen Freunden in der Kantine oder auf dem Schulhof. Ich finde aber, dass die Schultage etwas kürzer sein sollten, weil wir oft müde sind.|Was machst du gern in der Mittagspause?|Was ist deine Meinung zu langen Schultagen?
+sf|Jeden Samstag arbeite ich in einem kleinen Café in der Stadtmitte. Ich bediene die Kunden, räume die Tische ab und mache manchmal Kaffee und Tee. Die Arbeit ist anstrengend, aber ich verdiene mein eigenes Geld und lerne nette Leute kennen. Ich spare für einen Führerschein, weil ich bald Auto fahren möchte.|Was würdest du gern als Teilzeitjob machen?|Was ist deine Meinung zu Teilzeitjobs für Schüler?
+sf|Nach der Schule möchte ich eine Ausbildung als Krankenpfleger machen. Ich helfe gern anderen Menschen, und ich interessiere mich auch sehr für Biologie. Meine Tante arbeitet seit Jahren im Krankenhaus und erzählt mir viel von ihrem Alltag. Der Beruf ist sicher schwer, aber ich würde mich jeden Tag sehr nützlich fühlen.|Welcher Beruf würde dir gefallen?|Was ist deine Meinung zu einer Ausbildung statt Universität?
+sf|In meiner Klasse gibt es einen Schüler, der oft gemobbt wird. Er ist sehr ruhig und trägt keine teure Markenkleidung. Ich finde das gemein und spreche manchmal in der Pause mit ihm über Fußball. Ich glaube, dass die Lehrer und die Schüler viel mehr gegen Mobbing tun sollten, damit alle sich sicher fühlen.|Was gefällt dir an deinen Mitschülern?|Was ist deine Meinung zu Schulregeln?
+sf|Im Juni mache ich zwei Wochen lang ein Betriebspraktikum in einer Tierarztpraxis in meiner Stadt. Ich freue mich sehr darauf, weil ich Tiere liebe. Ich werde den Tierärzten helfen, die Hunde füttern und vielleicht auch bei einer Operation zusehen. Später möchte ich Tiermedizin studieren, aber das Studium ist sehr lang und schwierig.|Was machst du gern mit Tieren?|Was ist deine Meinung zu Arbeitspraktika?
+sf|Wir haben bald eine Klassenfahrt nach Berlin, und alle sind schon sehr aufgeregt. Wir übernachten fünf Nächte in einer Jugendherberge und besuchen viele Museen. Am meisten interessiert mich der Reichstag, weil ich mich für Politik interessiere. Ich hoffe, dass wir auch genug Zeit zum Einkaufen und für einen Besuch im Zoo haben.|Was machst du gern auf Klassenfahrten?|Was ist deine Meinung zu Schulausflügen?
+sf|Viele meiner Freunde wollen nach der Schule direkt arbeiten und Geld verdienen. Ich möchte aber lieber zuerst an die Universität gehen und Sprachen wie Deutsch und Spanisch studieren. Das Studium kostet natürlich viel Geld, aber ich glaube, dass es sich lohnt. Mit Fremdsprachen könnte ich später überall auf der Welt arbeiten.|Welche Sprachen lernst du gern?|Was ist deine Meinung zum Studium im Ausland?
+sf|Mein absoluter Traumjob wäre Koch in einem großen Restaurant in Paris oder Wien. Schon jetzt koche ich jeden Sonntag für die ganze Familie, und alle helfen beim Abwaschen. Meine Spezialität ist Apfelstrudel mit Vanillesoße, den alle lieben. Die Arbeit in einer Küche ist sicher stressig, aber auch sehr kreativ und abwechslungsreich.|Was kochst du gern?|Was ist deine Meinung zu Kochunterricht in der Schule?
+tt|Im Sommer fahren wir meistens an die Ostsee, wo meine Großeltern ein kleines Ferienhaus haben. Ich schwimme gern im Meer, aber meine Mutter liegt lieber in der Sonne und liest. Abends essen wir oft Fisch in einem Restaurant am Hafen. Nächstes Jahr möchte ich lieber mit Freunden eine Städtereise machen.|Wohin fährst du gern in den Ferien?|Was ist deine Meinung zu Urlaub im Ausland?
+tt|Ich fahre gern mit dem Zug, weil es bequemer ist als mit dem Auto. Man kann lesen, Musik hören oder einfach aus dem Fenster schauen. Leider sind die Fahrkarten in Großbritannien oft sehr teuer. In Deutschland gibt es ein günstiges Ticket, mit dem man durch das ganze Land fahren kann.|Wie reist du am liebsten?|Was ist deine Meinung zu Flugreisen?
+tt|Meine Familie zeltet gern, besonders in den Bergen in Österreich oder in der Schweiz. Wir kochen auf einem kleinen Gaskocher und schlafen manchmal unter den Sternen. Wenn es regnet, ist Camping allerdings nicht so lustig, weil alles nass wird. Ich würde lieber einmal in einem Luxushotel mit Schwimmbad und Sauna übernachten.|Wo übernachtest du gern im Urlaub?|Was ist deine Meinung zu Campingurlaub?
+tt|In den Osterferien besuche ich meine Brieffreundin in München. Sie wohnt mit ihrer Familie und zwei Hunden in einem Haus am Stadtrand. Wir wollen zusammen ins Deutsche Museum gehen und am Wochenende einen Ausflug zum Schloss Neuschwanstein machen. Ich bin ein bisschen nervös, weil ich die ganze Zeit Deutsch sprechen muss.|Was machst du gern in einer neuen Stadt?|Was ist deine Meinung zu Schüleraustauschen?
+tt|Wenn ich im Urlaub bin, probiere ich gern das typische Essen des Landes. In Italien esse ich am liebsten Pizza und Eis, und in Spanien frische Paella. Meine Mutter isst lieber im Hotel, weil sie sehr vorsichtig ist. Ich finde, dass man durch das Essen viel über eine Kultur lernt.|Was isst du gern im Urlaub?|Was ist deine Meinung zu Pauschalreisen?
+tt|Mein Traumurlaub wäre eine lange Reise durch Kanada mit dem Wohnmobil. Ich möchte Bären, dichte Wälder und riesige Seen sehen und jeden Abend draußen grillen. Dafür bräuchte ich aber viel Geld, viel Zeit und einen Führerschein. Bis dahin fahre ich mit meinen Eltern jedes Jahr an die Nordsee, wo es auch sehr schön ist.|Welches Land möchtest du gern besuchen?|Was ist deine Meinung zu langen Reisen?
+tt|Am liebsten mache ich Städtereisen, weil es dort so viel zu sehen gibt. In Wien besuche ich gern Museen, Cafés und alte Kirchen in der Altstadt. Abends gehe ich gern ins Theater oder in ein Konzert. Das Problem ist nur, dass Hotels und Restaurants in großen Städten oft sehr teuer sind.|Welche Stadt gefällt dir am besten?|Was ist deine Meinung zu Sightseeing?
+tt|Im Winter fahre ich mit meiner Klasse eine Woche in die Schweiz zum Skifahren. Ich kann noch nicht gut Ski fahren, aber ich freue mich trotzdem sehr. Wir wohnen in einer Hütte in den Bergen und haben jeden Tag Skiunterricht. Abends spielen wir zusammen Karten, singen Lieder und trinken heiße Schokolade.|Was machst du gern im Schnee?|Was ist deine Meinung zu Wintersport?`.split('\n').map(l=>{const [th,text,q1,q2]=l.split('|');return{th,text,q:[q1,q2]}});
+
+/* Role plays: title | scene | 5 × "examiner line>prompt" (prompt starting ? = student must ask a question) | closing line */
+const RP=`At a hotel reception|You are checking in at a hotel in Austria. The teacher plays the receptionist.|Guten Tag, willkommen im Hotel Lindenhof. Wie kann ich Ihnen helfen?>Say you have booked a room and for how many nights.|Gut, ich habe Ihre Reservierung gefunden.>?Ask what time breakfast is served.|Frühstück gibt es von sieben bis zehn Uhr. Was haben Sie morgen vor?>Say what you are going to do tomorrow.|Schön. Ist alles in Ordnung mit Ihrem Zimmer?>Say what the problem with your room is.|Das tut mir leid, ich schicke sofort jemanden.>?Ask where the nearest bus stop is.|Die Bushaltestelle ist direkt gegenüber vom Hotel. Schönen Aufenthalt!
+Booking a hotel room|You are phoning a hotel in Switzerland to book a room. The teacher plays the receptionist.|Hotel Alpenblick, guten Tag. Was kann ich für Sie tun?>Say you would like to book a room and for how many people.|Gern. Für wann möchten Sie das Zimmer?>Say when you are arriving and how long you are staying.|Ja, das geht.>?Ask how much the room costs per night.|Das Zimmer kostet hundertzwanzig Franken pro Nacht. Was möchten Sie in der Gegend machen?>Say what you are going to do in the area.|Das klingt schön.>?Ask whether the hotel has a car park.|Ja, wir haben einen kostenlosen Parkplatz hinter dem Hotel. Bis bald!
+Complaining at a hotel|You are staying at a hotel in Hamburg. The teacher plays the hotel manager.|Guten Abend. Wie kann ich Ihnen helfen?>Say there is a problem with your room and describe it.|Oh, das tut mir leid.>Say what you would like the hotel to do.|Natürlich, das machen wir sofort.>?Ask until what time the restaurant is open.|Bis dreiundzwanzig Uhr. Wie gefällt Ihnen Hamburg?>Give your opinion of the city.|Das freut mich.>?Ask where you can buy a map of the city.|Am Empfang haben wir kostenlose Stadtpläne. Einen schönen Abend noch!
+Checking out of a hotel|You are leaving a hotel in Vienna. The teacher plays the receptionist.|Guten Morgen! Möchten Sie auschecken?>Say your room number and that you are leaving today.|Danke. Wie gefällt Ihnen unser Hotel?>Say what you like about the hotel.|Das freut mich sehr.>?Ask if you can leave your luggage at the hotel.|Ja, bis achtzehn Uhr. Was machen Sie heute noch?>Say what you are going to do today.|Wie schön.>?Ask how to get to the airport.|Am besten nehmen Sie den Zug vom Hauptbahnhof. Gute Reise!
+At a youth hostel|You arrive at a youth hostel in the Black Forest. The teacher plays the hostel warden.|Hallo und herzlich willkommen! Haben Sie reserviert?>Say you have a reservation and for how many people.|Prima. Möchten Sie Frühstück dazu?>Say whether you want breakfast and why.|Alles klar.>?Ask where you can wash your clothes.|Die Waschmaschinen sind im Keller. Wie lange bleiben Sie im Schwarzwald?>Say how long you are staying.|Toll.>?Ask if you can hire bikes here.|Ja, Fahrräder kosten zehn Euro pro Tag. Viel Spaß!
+At a campsite|You arrive at a campsite by the river Moselle. The teacher plays the campsite manager.|Guten Tag! Haben Sie reserviert?>Say you have not booked and what kind of pitch you need.|Für wie viele Nächte?>Say how many nights and how many people.|Das geht.>?Ask if there is a shop on the campsite.|Ja, er ist jeden Morgen ab sieben Uhr geöffnet. Was möchten Sie hier in der Gegend machen?>Say what you will do in the area.|Schön.>?Ask where you can put your tent.|Sie können Platz zwölf nehmen, direkt am Fluss.
+In a restaurant|You are in a restaurant in Berlin. The teacher plays the waiter.|Guten Abend. Was darf ich Ihnen bringen?>Order a main dish and a drink.|Sehr gern. Möchten Sie drinnen oder draußen sitzen?>Say where you would like to sit and why.|Kein Problem.>?Ask whether the dish contains nuts.|Nein, keine Nüsse. Was machen Sie nach dem Essen?>Say what you are going to do after the meal.|Das klingt toll.>?Ask how much the meal costs.|Das macht zusammen achtzehn Euro fünfzig. Vielen Dank!
+In a café|You are in a café in Cologne. The teacher plays the waiter.|Hallo! Was möchten Sie trinken?>Order a hot drink and a piece of cake.|Sehr gern. Möchten Sie Sahne dazu?>Say whether you want cream and why.|Kein Problem.>?Ask if there is free WiFi.|Ja, das Passwort steht auf der Karte. Was machen Sie heute in Köln?>Say what you are going to do today in Cologne.|Toll!>?Ask where the toilets are.|Die Toiletten sind die Treppe hinunter, rechts. Guten Appetit!
+Booking a table|You are phoning a restaurant in Munich to book a table. The teacher plays the restaurant owner.|Restaurant zur Post, grüß Gott!>Say you want to book a table and for how many people.|Für wann, bitte?>Say the day and time you would like.|Das geht. Feiern Sie etwas Besonderes?>Say what you are celebrating.|Herzlichen Glückwunsch!>?Ask whether they have vegetarian dishes.|Ja, wir haben drei vegetarische Gerichte.>?Ask whether you can sit outside.|Ja, bei schönem Wetter haben wir Tische im Garten. Bis Samstag!
+At an ice-cream parlour|You are in an ice-cream parlour by Lake Constance. The teacher plays the server.|Hallo, was darf es sein?>Order two flavours of ice cream.|Im Becher oder in der Waffel?>Say how you would like it and why.|Gern.>?Ask how much it costs.|Das macht drei Euro sechzig. Sind Sie hier im Urlaub?>Say who you are on holiday with.|Schön!>?Ask what there is to do near the lake.|Sie können eine Bootsfahrt machen oder im See schwimmen. Viel Spaß!
+A problem in a restaurant|You are eating in a restaurant in Frankfurt. The teacher plays the waiter.|Ist alles in Ordnung?>Say what is wrong with your meal.|Oh, das tut mir sehr leid.>Say what you would like instead.|Natürlich, kommt sofort.>?Ask if you can have a glass of water.|Selbstverständlich. Kommen Sie oft nach Frankfurt?>Say how often you come to Frankfurt and why.|Ah, interessant.>?Ask if you can have the bill.|Natürlich, ich bringe Ihnen sofort die Rechnung. Der Nachtisch ist heute gratis!
+At the doctor’s|You are at a doctor’s surgery in Germany. The teacher plays the doctor.|Guten Tag. Was fehlt Ihnen denn?>Say what is wrong with you and since when.|Oh je. Treiben Sie regelmäßig Sport?>Say what you normally do to stay healthy.|Das ist gut.>?Ask whether you need medicine.|Ja, ich gebe Ihnen ein Rezept für Tabletten. Was machen Sie heute Abend?>Say what you will do this evening.|Gute Idee.>?Ask when the chemist’s is open until.|Die Apotheke um die Ecke ist bis zwanzig Uhr geöffnet. Gute Besserung!
+At the chemist’s|You are in a chemist’s in Germany. The teacher plays the pharmacist.|Guten Tag. Was kann ich für Sie tun?>Say what is wrong with you.|Seit wann haben Sie das?>Say how long you have had the problem.|Ich empfehle Ihnen diese Tabletten.>?Ask how often you should take them.|Dreimal täglich nach dem Essen. Warum sind Sie in Deutschland?>Say why you are in Germany.|Ach so.>?Ask how much the tablets cost.|Die Tabletten kosten acht Euro neunzig. Gute Besserung!
+At the dentist’s|You are phoning a dentist in Austria. The teacher plays the receptionist.|Zahnarztpraxis Huber, guten Tag.>Say you have toothache and describe the pain.|Oh je.>?Ask if you can have an appointment today.|Ja, um sechzehn Uhr.>Say whether that time suits you and why.|Gut. Wie lange bleiben Sie in Österreich?>Say how long you are staying.|Alles klar.>?Ask where the surgery is.|Die Praxis ist in der Hauptstraße zwölf, neben der Post. Bis später!
+A sports injury|You have hurt yourself playing sport on a school trip in Germany. The teacher plays the doctor.|Hallo. Wo tut es weh?>Say which part of your body hurts.|Hmm, das ist geschwollen.>?Ask whether it is serious.|Nein, es ist nicht gebrochen.>Say which sport you play and how often.|Sie müssen eine Woche Pause machen.>Say how you feel about that.|Ich verstehe.>?Ask when you can play sport again.|In zehn Tagen können Sie wieder vorsichtig trainieren. Gute Besserung!
+At a hospital reception|You have come to a hospital in Berlin with a friend who is ill. The teacher plays the receptionist.|Guten Tag. Wie kann ich Ihnen helfen?>Say what is wrong with your friend.|Wie heißt Ihr Freund oder Ihre Freundin?>Give your friend’s name and age.|Danke. Bitte nehmen Sie Platz.>?Ask how long you will have to wait.|Ungefähr eine Stunde. Wo wohnen Sie in Berlin?>Say where you are staying.|Gut.>?Ask if there is a café in the hospital.|Ja, das Café ist im Erdgeschoss, neben dem Eingang.
+At the train station|You are at a ticket office in Munich. The teacher plays the ticket seller.|Guten Tag. Wohin möchten Sie fahren?>Say where you want to travel to and when.|Einfach oder hin und zurück?>Say what type of ticket you want and how many.|Hier, bitte.>?Ask which platform the train leaves from.|Von Gleis vier. Warum fahren Sie dorthin?>Say why you are making the journey.|Wie schön!>?Ask whether there is a restaurant on the train.|Ja, es gibt einen Speisewagen in der Mitte des Zuges. Gute Reise!
+At a bus station|You are at a bus station in Leipzig. The teacher plays the information officer.|Guten Tag. Wie kann ich helfen?>Say where you want to go.|Da fährt die Linie zweiundzwanzig.>?Ask when the next bus leaves.|In zehn Minuten.>Say how many tickets you need and for whom.|Das kostet zusammen sechs Euro. Warum fahren Sie dorthin?>Say why you are going there.|Schön.>?Ask how long the journey takes.|Die Fahrt dauert ungefähr zwanzig Minuten. Gute Fahrt!
+Hiring a bike|You want to hire a bike in Münster. The teacher plays the shop assistant.|Hallo! Möchten Sie ein Fahrrad mieten?>Say how many bikes you want and for how long.|Kein Problem.>?Ask how much it costs.|Zwölf Euro pro Tag. Wohin möchten Sie fahren?>Say where you want to cycle to.|Das ist eine schöne Strecke.>Say what you think of cycling.|Das stimmt.>?Ask if you need a helmet.|Helme sind im Preis inklusive. Gute Fahrt!
+At the airport|You are at the check-in desk at Frankfurt airport. The teacher plays the airline employee.|Guten Morgen. Wohin fliegen Sie heute?>Say where you are flying to.|Darf ich Ihren Pass sehen?>Say how many suitcases you have.|Danke schön.>?Ask if you can have a window seat.|Ja, Platz zwölf A. Was werden Sie dort machen?>Say what you will do there.|Wie schön.>?Ask which gate the plane leaves from.|Von Gate B dreiundzwanzig. Guten Flug!
+Taking a taxi|You are taking a taxi in Zurich. The teacher plays the taxi driver.|Guten Abend. Wohin möchten Sie?>Say where you want to go.|Kein Problem.>?Ask how long the journey will take.|Ungefähr fünfzehn Minuten. Warum sind Sie in Zürich?>Say why you are in Zurich.|Wie schön. Wie gefällt Ihnen die Schweiz?>Give your opinion of Switzerland.|Das freut mich.>?Ask how much the journey costs.|Das macht zweiunddreißig Franken. Einen schönen Abend!
+In a clothes shop|You are in a clothes shop in Vienna. The teacher plays the shop assistant.|Guten Tag. Kann ich Ihnen helfen?>Say what item of clothing you are looking for and who it is for.|Welche Farbe und Größe hätten Sie gern?>Say which colour and size you would like.|Moment, bitte … Hier, bitte schön.>?Ask where the changing rooms are.|Dort hinten links. Wann werden Sie das tragen?>Say when you will wear it.|Sehr schön.>?Ask if you can pay by card.|Ja, natürlich können Sie mit Karte bezahlen. Vielen Dank und auf Wiedersehen!
+Buying souvenirs|You are in a souvenir shop in Salzburg. The teacher plays the shop assistant.|Grüß Gott! Suchen Sie etwas Bestimmtes?>Say you are looking for a present and who it is for.|Was mag die Person gern?>Say what the person likes.|Wie wäre es mit dieser Tasse?>?Ask how much it costs.|Sie kostet neun Euro. Wie lange sind Sie in Salzburg?>Say how long you are staying in Salzburg.|Schön.>?Ask if they have postcards.|Ja, die Postkarten sind dort drüben neben der Tür.
+At a bakery|You are in a bakery in Bremen. The teacher plays the baker.|Guten Morgen! Was darf es sein?>Order some bread rolls and say how many.|Noch etwas?>Order a cake for later and say why.|Gerne.>?Ask what time the bakery closes.|Um achtzehn Uhr. Was machen Sie heute Nachmittag?>Say what you are going to do this afternoon.|Das klingt gut.>?Ask if you can have a bag.|Natürlich, hier ist eine Tüte. Das macht sieben Euro zwanzig.
+Returning an item|You are taking a jumper back to a department store in Düsseldorf. The teacher plays the shop assistant.|Guten Tag. Kann ich Ihnen helfen?>Say you want to return a jumper and why.|Haben Sie den Kassenbon?>Say whether you have the receipt.|Gut.>?Ask if you can exchange it for a different size.|Ja, natürlich. Für wen ist der Pullover?>Say who the jumper is for.|Ach so.>?Ask where the shoe department is.|Die Schuhabteilung ist im zweiten Stock. Einen schönen Tag noch!
+At a market|You are at a market in Dresden. The teacher plays the stallholder.|Hallo! Was hätten Sie gern?>Say which fruit you want and how much.|Bitte sehr.>?Ask if the vegetables are from the region.|Ja, alles kommt von Bauernhöfen hier in Sachsen.>Say why you like buying local food.|Da haben Sie recht. Was kochen Sie heute Abend?>Say what you are going to cook this evening.|Lecker!>?Ask how much everything costs.|Das macht zusammen vier Euro achtzig. Danke schön!
+At the tourist office|You are at the tourist office in Heidelberg. The teacher plays the employee.|Guten Tag. Wie kann ich Ihnen helfen?>Say what kind of activities you are interested in.|Dann empfehle ich das Schloss.>?Ask when the castle is open.|Jeden Tag von neun bis achtzehn Uhr.>Say who you are travelling with.|Wie schön. Wie lange bleiben Sie hier?>Say how long you are staying.|Perfekt.>?Ask if there are boat trips on the river.|Ja, die Boote fahren jede Stunde von der Alten Brücke ab.
+Booking a city tour|You are at the tourist office in Hamburg. The teacher plays the employee.|Moin! Was kann ich für Sie tun?>Say you would like to book a city tour and for how many people.|Gern. Mit dem Bus oder mit dem Boot?>Say which you prefer and why.|Gute Wahl.>?Ask how long the tour lasts.|Ungefähr zwei Stunden. Was machen Sie morgen?>Say what you will do tomorrow.|Toll.>?Ask where the tour starts.|Die Tour startet an den Landungsbrücken um zehn Uhr. Viel Spaß!
+At a museum|You are at the ticket desk of a museum in Nuremberg. The teacher plays the employee.|Guten Tag. Wie viele Karten möchten Sie?>Say how many tickets you want and for whom.|Sind Sie Schüler oder Schülerin?>Say whether you are a student and how old you are.|Dann bekommen Sie eine Ermäßigung.>?Ask if there is an audio guide in English.|Ja, das kostet zwei Euro extra. Interessieren Sie sich für Geschichte?>Say what you think of history.|Interessant.>?Ask if you can take photos.|Ja, aber ohne Blitz, bitte. Viel Spaß im Museum!
+Asking for directions|You are lost in Bonn. The teacher plays a passer-by.|Entschuldigung, kann ich Ihnen helfen?>Say where you want to go.|Das ist nicht weit. Gehen Sie hier geradeaus und dann links.>?Ask how long it takes on foot.|Ungefähr zehn Minuten.>Say why you are going there.|Ah, das ist schön. Wie finden Sie Bonn?>Give your opinion of Bonn.|Freut mich.>?Ask if there is a good café nearby.|Ja, das Café am Marktplatz ist sehr gut. Einen schönen Tag noch!
+At a theme park|You are at the entrance of a theme park in southern Germany. The teacher plays the employee.|Herzlich willkommen! Wie viele Personen sind Sie?>Say how many people are in your group.|Möchten Sie Tageskarten?>Say how long you want to stay.|Alles klar.>?Ask which ride is the most popular.|Die Achterbahn natürlich! Fahren Sie gern Achterbahn?>Say what you think of roller coasters.|Ich verstehe.>?Ask where you can eat lunch.|Es gibt ein Restaurant in der Mitte des Parks. Viel Spaß!
+At the lost property office|You have lost your bag in Stuttgart. The teacher plays the employee.|Guten Tag. Was haben Sie verloren?>Say what you have lost and describe it.|Und was ist in der Tasche?>Say what is in the bag.|Moment, ich schaue nach.>?Ask when the office closes.|Um siebzehn Uhr. Wie lange sind Sie noch in Stuttgart?>Say how long you are staying.|Gut.>?Ask if they can phone you.|Ja, natürlich. Schreiben Sie bitte Ihre Nummer hier auf.
+At a police station|Your phone has been stolen in Berlin. The teacher plays the police officer.|Guten Tag. Was ist das Problem?>Say what the problem is.|Wie sieht das Handy aus?>Describe your phone.|Danke.>?Ask what you should do now.|Füllen Sie bitte dieses Formular aus. Wo wohnen Sie in Berlin?>Say where you are staying.|Danke.>?Ask if you can phone your parents from here.|Ja, natürlich. Das Telefon steht dort auf dem Tisch.
+A missed train|You have missed your train in Hanover. The teacher plays the ticket office employee.|Guten Tag. Wie kann ich Ihnen helfen?>Say you have missed your train and where you are going.|Kein Problem.>?Ask when the next train leaves.|In einer Stunde, um vierzehn Uhr zehn.>Say what you are going to do while you wait.|Gute Idee. Wer wartet auf Sie?>Say who is waiting for you.|Ach so.>?Ask if you need a new ticket.|Nein, Ihre Fahrkarte ist noch gültig. Gute Reise!
+A problem with a holiday flat|You are phoning the owner of your holiday flat on the island of Rügen. The teacher plays the owner.|Hallo, hier Schmidt.>Say who you are and what the problem is.|Oh nein!>Say what you would like the owner to do.|Ich komme heute Nachmittag vorbei.>?Ask what time exactly.|Gegen fünfzehn Uhr. Gefällt Ihnen die Insel?>Give your opinion of the island.|Schön zu hören.>?Ask where the nearest supermarket is.|Der Supermarkt ist fünf Minuten zu Fuß, direkt am Hafen.
+A broken bike|Your bike has a flat tyre during a cycling holiday. You go to a bike shop in Freiburg. The teacher plays the mechanic.|Hallo! Was kann ich für Sie tun?>Say what is wrong with your bike.|Das kann ich reparieren.>?Ask how long it will take.|Ungefähr eine Stunde.>Say what you will do in the meantime.|Gute Idee. Fahren Sie oft Rad?>Say how often you cycle and why.|Super.>?Ask how much the repair costs.|Das kostet fünfzehn Euro. Bis später!
+At the cinema|You are at a cinema in Mainz. The teacher plays the ticket seller.|Guten Abend. Welchen Film möchten Sie sehen?>Say what type of film you want to see.|Da haben wir eine neue Komödie.>?Ask what time it starts.|Um zwanzig Uhr.>Say how many tickets you want and where you would like to sit.|Kein Problem. Gehen Sie oft ins Kino?>Say how often you go to the cinema and why.|Ah ja.>?Ask if you can buy popcorn here.|Ja, Popcorn gibt es gleich links neben dem Eingang.
+At a sports centre|You want to play tennis at a sports centre in Kiel. The teacher plays the receptionist.|Hallo! Wie kann ich helfen?>Say you want to book a tennis court and when.|Für wie lange?>Say how long you want to play and with whom.|Gut, das geht.>?Ask if you can hire rackets.|Ja, für drei Euro. Spielen Sie oft Tennis?>Say how often you play and why you like it.|Toll.>?Ask if there is a swimming pool too.|Ja, das Schwimmbad ist bis einundzwanzig Uhr geöffnet.
+At the swimming pool|You are at an outdoor swimming pool in Austria. The teacher plays the cashier.|Hallo! Was darf es sein?>Say how many tickets you want and for whom.|Das macht zwölf Euro.>?Ask what time the pool closes.|Um neunzehn Uhr.>Say what you are going to do at the pool.|Schön. Schwimmen Sie gern?>Say what you think of swimming.|Gut.>?Ask whether there is a café at the pool.|Ja, der Kiosk verkauft Getränke, Pommes und Eis.
+Buying concert tickets|You are buying tickets for a concert in Berlin. The teacher plays the ticket seller.|Guten Tag. Für welches Konzert möchten Sie Karten?>Say which concert and how many tickets you want.|Sitzplätze oder Stehplätze?>Say which you prefer and why.|Gut.>?Ask what time the doors open.|Um neunzehn Uhr. Wie kommen Sie zum Konzert?>Say how you will travel to the concert.|Prima.>?Ask if you can buy a T-shirt of the band there.|Ja, am Eingang gibt es einen Fanshop.
+At the school office|You are on a school exchange in Germany and go to the school office. The teacher plays the school secretary.|Guten Morgen. Wie kann ich Ihnen helfen?>Say who you are and which class you are visiting.|Herzlich willkommen!>?Ask what time lessons finish today.|Um dreizehn Uhr fünfzehn.>Say which subject you would like to see.|Das geht. Wie gefällt Ihnen Deutschland?>Give your opinion of Germany.|Schön.>?Ask where the canteen is.|Die Kantine ist im Erdgeschoss, neben der Sporthalle.
+Joining a club|You want to join a football club during a long stay in Germany. The teacher plays the club secretary.|Hallo! Möchten Sie bei uns mitspielen?>Say how long you have played football.|Super.>Say which position you play and why.|Prima.>?Ask when training takes place.|Dienstags und donnerstags. Wie lange bleiben Sie in Deutschland?>Say how long you are staying.|Gut.>?Ask how much it costs to join.|Für Jugendliche kostet es zehn Euro im Monat.
+At a language school|You are enrolling at a language school in Vienna. The teacher plays the receptionist.|Grüß Gott! Was kann ich für Sie tun?>Say you want to do a German course and for how long.|Wie lange lernen Sie schon Deutsch?>Say how long you have been learning German.|Sehr gut.>?Ask how many students are in a class.|Höchstens zwölf. Warum lernen Sie Deutsch?>Say why you are learning German.|Toll!>?Ask if there are activities in the afternoon.|Ja, jeden Nachmittag machen wir einen Ausflug in die Stadt.
+At a library|You are at a public library in Germany. The teacher plays the librarian.|Hallo. Kann ich Ihnen helfen?>Say what type of book you are looking for.|Die finden Sie im ersten Stock.>?Ask how long you can borrow books for.|Drei Wochen.>Say what you like to read and why.|Interessant. Lesen Sie lieber auf Deutsch oder auf Englisch?>Say which language you prefer to read in.|Ich verstehe.>?Ask if you can use a computer here.|Ja, die Computer sind gleich neben dem Eingang.
+Planning a school trip|You are on a school exchange and talk to a German teacher about a trip. The teacher plays the German teacher.|Hallo! Freuen Sie sich auf den Ausflug morgen?>Say how you feel about the trip.|Wir fahren in den Zoo.>?Ask what time you are leaving.|Um acht Uhr vor der Schule.>Say what you will bring with you.|Gute Idee. Mögen Sie Tiere?>Say which animals you like and why.|Ich auch.>?Ask when you will be back.|Wir sind gegen sechzehn Uhr zurück.
+A job interview|You are applying for a summer job in a hotel in Austria. The teacher plays the manager.|Guten Tag. Warum möchten Sie bei uns arbeiten?>Say why you want the job.|Interessant.>Say what personal qualities you have.|Sehr gut.>?Ask how many hours you would work per week.|Ungefähr dreißig Stunden. Wann können Sie anfangen?>Say when you can start.|Perfekt.>?Ask how much you would earn.|Sie verdienen zwölf Euro pro Stunde, plus Essen.
+Work experience|You are starting work experience in an office in Germany. The teacher plays your manager.|Willkommen! Wie heißen Sie?>Give your name and say how long your work experience lasts.|Gut.>?Ask what you have to do today.|Sie helfen heute am Empfang.>Say what you think of that task.|Was möchten Sie später beruflich machen?>Say what job you would like in the future.|Interessant.>?Ask what time your lunch break is.|Die Mittagspause ist von zwölf bis dreizehn Uhr.
+A babysitting job|You phone a family in Germany about a babysitting job. The teacher plays the parent.|Hallo, Familie Becker.>Say why you are phoning.|Ah ja. Haben Sie Erfahrung mit Kindern?>Say what experience you have with children.|Sehr gut.>?Ask how old the children are.|Vier und sieben Jahre alt. Was würden Sie mit den Kindern machen?>Say what activities you would do with them.|Toll.>?Ask which evenings they need a babysitter.|Meistens freitags und samstags, von neunzehn bis dreiundzwanzig Uhr.
+Volunteering at a festival|You want to volunteer at a music festival in Germany. The teacher plays the organiser.|Hallo! Möchten Sie bei uns helfen?>Say why you want to volunteer.|Super.>Say what job you would like to do at the festival.|Das ist möglich.>?Ask whether you get free tickets.|Ja, für alle drei Tage. Welche Musik hören Sie gern?>Say what music you like.|Toll.>?Ask where volunteers sleep.|Alle Helfer schlafen auf einem eigenen Campingplatz.
+At a summer camp|You are applying to work at a children’s summer camp in Switzerland. The teacher plays the camp leader.|Grüezi! Erzählen Sie mir etwas über sich.>Say what you are like as a person.|Interessant.>Say what sport or activity you could teach.|Prima.>?Ask how long the camp lasts.|Drei Wochen im Juli. Was wissen Sie über die Schweiz?>Say what you know about Switzerland.|Sehr gut.>?Ask where the staff stay.|Alle Betreuer wohnen in einem Haus am See.`.split('\n').map(l=>{const f=l.split('|');return{title:f[0],scene:f[1],steps:f.slice(2,7).map(s=>{const [say,p]=s.split('>');return{say,p:p.replace(/^\?/,''),q:p[0]==='?'}}),end:f[7]}});
+
+/* Picture cards: theme, conversation subject (English), opening question, then two pictures: [scene, caption, Q1 present/conditional, Q2 past] */
+const PT=[
+['pw','Family','Wie verstehst du dich mit deiner Familie?',
+ ['living|sun|sofa 200 1.6 160 #8d6e63;p 150 1.6 o m sit +gl =book;p 200 1.6 o f sit;p 250 1.6 c f sit =tablet;tv 60 1.6;p 330 1.9 a f wave;dog 280 2;plant 372 1.3','Grandparents visiting','Was machst du gern mit deinen Großeltern?','Was hast du letztes Wochenende mit deiner Familie gemacht?'],
+ ['kitchen|sun|p 110 1.6 a m cook =pan +apron;p 180 1.6 c m hold =knife;p 250 1.6 a f st =cup;counter 180 1.65 230 bread;p 340 1.9 t f ph;cat 60 2','Cooking together at home','Wer kocht bei dir zu Hause?','Was hast du gestern Abend gegessen?']],
+['pw','Friends','Was macht für dich einen guten Freund oder eine gute Freundin aus?',
+ ['park|sun|tree 40 0.6;tree 360 0.8;p 330 1.2 t m run sh ss;ball 305 1.3;blanket 200 1.95 #43a047;p 150 1.8 t f sit =drink ss;p 200 1.8 t m sit =guitar ss;p 250 1.8 t f sit ph ss sk','Friends having a picnic','Was machst du gern mit deinen Freunden im Sommer?','Wann hast du zuletzt deine Freunde getroffen?'],
+ ['bedroom|night|p 100 1.45 t f sit =controller;p 160 1.45 t f sit =controller;bed 120 1.5 #ef5350;tv 290 1.5;p 230 1.8 t f eat =popcorn ss;cat 350 2','A sleepover','Würdest du lieber zu Hause bleiben oder ausgehen? Warum?','Was hast du letzten Freitagabend gemacht?']],
+['pw','Celebrations','Welche Feste feierst du gern mit deiner Familie?',
+ ['living|night|xmastree 70 1.5;chair 210 1.7 #8d6e63;p 210 1.7 o m sit +gl =letter;p 150 1.8 c f up;p 290 1.7 a f hold =plate;p 340 1.9 c m =balloon:e53935','Christmas at home','Was isst man bei dir an Feiertagen?','Was hast du letztes Jahr zu deinem Geburtstag bekommen?'],
+ ['garden|sun|p 120 1.7 t f up =balloon:e91e63 ss;p 180 1.7 c m up ss sh;p 250 1.7 a f clap ss;chair 320 1.8;p 320 1.8 o m sit +hat;table 200 1.85 150 cloth cake plates','A birthday party in the garden','Wie feierst du gern deinen Geburtstag?','Wie hast du deinen letzten Geburtstag gefeiert?']],
+['pw','Pets and animals','Was ist deine Meinung zu Haustieren?',
+ ['park|cloud|bench 330 1.2;p 330 1.2 o m sit +beanie +coat;p 100 1.7 a f wk +coat;dog 145 1.8;p 220 1.6 t m hold =ball;dog 262 1.9 #222;tree 30 0.6','Walking dogs in the park','Welche Tiere magst du am liebsten?','Was hast du letztes Wochenende draußen gemacht?'],
+ ['doctor|sun|p 150 1.6 a f st #fafafa +gl =clipboard;p 260 1.7 t m hold;dog 305 1.9;cat 85 2;plant 362 1.3','At the vet’s','Möchtest du später mit Tieren arbeiten? Warum oder warum nicht?','Hattest du als Kind ein Haustier?']],
+['pw','Free time at home','Was machst du gern in deiner Freizeit?',
+ ['music|sun|piano 100 1.3;p 100 1.45 t f sit;p 210 1.6 t m =guitar;p 310 1.5 t m;drums 310 1.6;p 370 1.8 a f clap +gl','Band practice','Spielst du ein Instrument? Warum oder warum nicht?','Welche Musik hast du gestern gehört?'],
+ ['living|cloud|chair 140 1.75;chair 260 1.75;p 140 1.75 c f sit up;p 260 1.75 t m sit;p 200 1.6 o m sit +gl;table 200 1.8 120 games cups;cat 350 2','Playing a board game','Spielst du lieber Brettspiele oder Computerspiele?','Was hast du am letzten Regentag gemacht?']],
+['pw','Role models','Wer ist dein Vorbild und warum?',
+ ['stadium|sun|p 120 1.5 t f run ss sh #e53935;p 200 1.6 t f run ss sh #1e88e5;ball 165 1.6;p 320 1.9 a m wave =clipboard +cap','A girls’ football match','Welchen Sport siehst du gern?','Hast du schon einmal ein Spiel im Stadion gesehen?'],
+ ['concert|night|stage 200 1.0;p 140 1.05 a f =mic up;p 240 1.05 a m =guitar;amp 300 1.05;crowd 200 2.1','A concert','Welchen Sänger oder welche Sängerin findest du toll?','Was war das beste Konzert, das du gesehen hast?']],
+['pw','Going out with friends','Wie oft triffst du deine Freunde?',
+ ['cafe|rain|p 300 1.15 a f hold +apron;counter 300 1.2 120 coffee cakes;chair 80 1.7;chair 150 1.7;p 80 1.7 t f sit =cup;p 150 1.7 t f sit ph;table 115 1.75 100 cups cake;p 235 1.9 t m wave +coat','Meeting friends in a café','Wo triffst du dich gern mit Freunden?','Was hast du letztes Mal mit deinen Freunden gemacht?'],
+ ['street|eve|lamp 30 1;p 100 1.6 t f ph +hp;p 170 1.7 t m wk =ice;p 230 1.7 t f wk =ice;p 300 1.9 t m wave +cap;bike 360 1.4','Friends in town in the evening','Was machst du gern am Wochenende?','Was hast du letzten Samstag gemacht?']],
+['pw','Relationships and marriage','Möchtest du später heiraten? Warum oder warum nicht?',
+ ['garden|sun|flowers 60 1.1;p 170 1.6 a f st #fafafa =flowers;p 220 1.6 a m st #263238;p 100 1.9 c f =flowers ss sk;p 300 1.8 o f clap +hat;p 350 1.8 o m clap','A wedding','Wie findest du große Hochzeiten?','Warst du schon einmal auf einer Hochzeit? Wie war es?'],
+ ['restaurant|night|chair 120 1.6 #5d4037;chair 280 1.6 #5d4037;p 120 1.6 o f sit;p 200 1.55 a m sit;p 280 1.6 t f sit;table 200 1.65 210 cloth plates glasses candle;p 360 1.5 a m hold =tray +apron','A family meal in a restaurant','Isst du lieber zu Hause oder im Restaurant?','Wohin bist du zuletzt essen gegangen?']],
+['lw','Healthy eating','Was isst du, um gesund zu bleiben?',
+ ['market|sun|stall 110 0.9 veg #2e7d32;stall 300 0.9 fruit #c62828;p 110 1.2 a m point +apron;p 180 1.8 a f carry =shopbag;p 245 1.9 c f =ice ss;p 330 1.7 o m hold +hat','Buying fruit and vegetables','Welches Obst isst du am liebsten?','Was hast du heute zum Frühstück gegessen?'],
+ ['canteen|sun|p 160 1.1 a f hold +apron;p 240 1.1 a m hold +apron;counter 200 1.25 220 cakes bread;p 90 1.8 t m hold =tray;p 165 1.9 t f hold =tray;p 330 1.8 t f eat','In the school canteen','Was isst du gern in der Mittagspause?','Was hast du gestern in der Schule gegessen?']],
+['lw','Sport','Welche Sportarten treibst du gern?',
+ ['gym|sun|hoop 330 1.2;p 90 1.6 t f run sh ss;p 170 1.5 t m up sh ss;ball 140 1.7;p 260 1.8 a f point =clipboard','A PE lesson','Was ist deine Meinung zum Sportunterricht?','Was hast du in der letzten Sportstunde gemacht?'],
+ ['pool|sun|p 100 0.9 t f swim;p 200 0.95 t m swim +cap;p 310 0.9 a f swim;p 60 2 a m point =clipboard ss sh;deckchair 300 2 #e53935;p 360 2 c f =ice ss sh','A swimming lesson','Schwimmst du gern? Warum oder warum nicht?','Wann bist du zuletzt schwimmen gegangen?']],
+['lw','Stress and relaxation','Was machst du, wenn du gestresst bist?',
+ ['park|sun|tree 40 0.5;tree 360 0.6;bush 320 1.1;towel 190 1.95 #ab47bc;p 120 1.7 a f sit up ss;p 190 1.7 t f sit up ss;p 260 1.7 a f sit up ss;dog 60 2','Yoga in the park','Wie entspannst du dich am liebsten?','Was hast du letzte Woche gemacht, um dich zu entspannen?'],
+ ['bedroom|night|bed 80 1.4 #7986cb;cat 70 1.5;p 230 1.55 t f sit read +gl;desk 230 1.6 110 books laptop;p 340 1.7 a f hold =cup','Studying late at night','Wie viele Stunden schläfst du normalerweise?','Wann bist du gestern ins Bett gegangen?']],
+['lw','Outdoor activities','Was machst du gern draußen?',
+ ['forest|sun|p 120 1.7 t m +helm =bottle ss sh;bike 180 1.8 #e53935;p 260 1.6 a f +helm ss;bike 300 1.7 #1e88e5;dog 60 1.9','A bike ride in the woods','Fährst du gern Rad? Warum oder warum nicht?','Was hast du letzten Sommer draußen gemacht?'],
+ ['road Schule Kiosk Café|cloud|p 120 1.15 t f +helm +bp;bike 120 1.3 #43a047;p 60 1.2 a m wk +coat;car 300 1.9 #e53935 l','Cycling to school','Wie fährst du am liebsten zur Schule?','Wie bist du heute zur Schule gekommen?']],
+['lw','Illness and health','Was machst du, wenn du krank bist?',
+ ['doctor|sun|p 140 1.6 a m st #fafafa +gl =clipboard;chair 250 1.6;p 250 1.6 t f sit +scarf;p 330 1.8 a f st +coat','At the doctor’s','Gehst du gern zum Arzt? Warum oder warum nicht?','Wann warst du zuletzt krank?'],
+ ['bedroom|rain|p 160 1.5 c m sit +scarf;bed 160 1.6 #90caf9;p 280 1.7 a f hold =cup;cat 60 2;plant 362 1.3','Ill in bed','Was isst und trinkst du, wenn du erkältet bist?','Was hast du gemacht, als du das letzte Mal krank warst?']],
+['lw','Food and drink','Was ist deine Meinung zu Energydrinks und Fast Food?',
+ ['street Imbiss Kiosk Café|cloud|p 200 1.1 a m hold +apron;counter 200 1.2 160 till;p 110 1.8 t m eat =sausage;p 180 1.85 t f =drink;p 300 1.9 t m ph +cap','At a snack bar','Was isst du, wenn du unterwegs bist?','Was hast du letztes Mal im Restaurant gegessen?'],
+ ['supermarket|sun|p 100 1.7 t f hold =bottle;p 180 1.8 t m point;trolley 250 1.8;p 320 1.7 a f carry =shopbag +gl','Shopping for drinks','Was trinkst du am liebsten?','Was hast du letztes Mal im Supermarkt gekauft?']],
+['lw','Team sports','Treibst du lieber allein oder im Team Sport?',
+ ['stadium|rain|p 110 1.5 t m run sh #e53935;p 190 1.6 t m run sh #1e88e5;ball 150 1.6;p 300 1.8 a m umb =umbrella:333333 +coat','Football in the rain','Spielst du in einer Mannschaft?','Hast du am Wochenende Sport getrieben?'],
+ ['lake|sun|kayak 130 0.55;p 130 0.5 t f swim;boat 300 0.3;p 80 1.8 t m run sh ss;towel 220 1.95 #fdd835;p 200 1.8 a f sit ss sh;p 330 1.9 c m =ice ss sh','Water sports at a lake','Welche Wassersportart möchtest du ausprobieren?','Was hast du letzten Sommer am Wasser gemacht?']],
+['lw','Fitness','Was ist deine Meinung zu Fitnessstudios?',
+ ['gym|sun|p 100 1.6 a m up ss sh;p 200 1.6 a f run ss sh +hp;p 300 1.6 a m hold =bottle ss;ball 250 1.8','A fitness class','Wie oft treibst du Sport?','Was hast du letzte Woche für deine Fitness gemacht?'],
+ ['park|eve|bench 350 1.2;p 90 1.6 a f run ss sh +hp;p 170 1.8 a m run ss sh;dog 230 1.9;p 300 1.5 o m wk +hat','Jogging in the evening','Joggst du gern? Warum oder warum nicht?','Wann bist du zuletzt gelaufen?']],
+['lw','Cooking','Kochst du gern? Was?',
+ ['kitchen|sun|p 120 1.6 t f cook =spatula +apron;p 200 1.6 t m hold =knife +apron;p 280 1.6 a f point +apron +gl;counter 200 1.65 260 bread','A cooking class','Was kochst du am liebsten?','Was hast du zuletzt gekocht?'],
+ ['garden|sun|bbq 110 1.6;p 160 1.6 a m cook =spatula +apron;p 240 1.75 t f sit;p 320 1.75 c m sit =drink;table 280 1.8 110 plates bottle;dog 50 2','A barbecue','Isst du lieber draußen oder drinnen? Warum?','Was hast du beim letzten Grillfest gegessen?']],
+['nb','Your town','Wie ist deine Stadt?',
+ ['street|sun|p 80 1.8 a f carry =shopbag +hat;p 150 1.6 c m =balloon:e53935;p 210 1.6 a m wk;bike 280 1.3 #1e88e5;p 330 1.9 o f wk +gl;dog 370 2','A pedestrian zone','Was kann man in deiner Stadt machen?','Was hast du zuletzt in der Stadt gekauft?'],
+ ['snowtown|snow|xmastree 200 0.7;stall 90 1 xmas #c62828;stall 320 1 sausage #2e7d32;p 140 1.8 a f =drink +beanie +coat +scarf;p 210 1.9 c m =sausage +beanie +coat;p 280 1.8 a m hold +coat +scarf','A Christmas market','Was gefällt dir an Weihnachtsmärkten?','Was hast du letzten Winter in deiner Stadt gemacht?']],
+['nb','The environment','Was machst du für die Umwelt?',
+ ['park|cloud|tree 40 0.5;bush 340 1.2;p 100 1.6 t f hold =bag:4caf50 +bp;p 180 1.7 t m hold =bag:9e9e9e;p 260 1.6 a f point =clipboard','Cleaning up the park','Was kann man in deiner Stadt für die Umwelt tun?','Was hast du letzte Woche für die Umwelt getan?'],
+ ['road|sun|p 80 1.15 t f +helm;bike 80 1.3 #43a047;p 160 1.15 t m +helm;bike 160 1.3 #e53935;tram 300 1.95','Cycling and public transport','Wie fährst du am liebsten in die Stadt?','Wie bist du letztes Wochenende in die Stadt gefahren?']],
+['nb','Your home','Wie ist dein Haus oder deine Wohnung?',
+ ['garden|sun|p 100 1.6 a f hold =watering ss;p 180 1.7 c m hold =ball ss sh;dog 230 1.9;chair 300 1.6;p 300 1.6 o m sit +hat','Working in the garden','Hilfst du gern im Garten oder im Haushalt?','Was hast du letztes Wochenende zu Hause gemacht?'],
+ ['bedroom|sun|bed 100 1.5 #ffb74d;p 200 1.6 t f hold =brush;p 290 1.7 t m carry =bag:9e9e9e;desk 340 1.6 70 books','Tidying a bedroom','Was machst du im Haushalt?','Wann hast du zuletzt dein Zimmer aufgeräumt?']],
+['nb','Town and countryside','Wohnst du lieber in der Stadt oder auf dem Land?',
+ ['farm|sun|horse 190 0.9;cow 70 1.1;sheep 140 1.05;p 240 1.6 a m hold =watering +cap ss;p 300 1.8 c f =flowers ss sk;dog 350 1.9','On a farm','Was gefällt dir am Leben auf dem Land?','Hast du schon einmal einen Bauernhof besucht?'],
+ ['mountain|sun|pine 360 1.2;p 120 1.7 a m wk +bp +hat;p 180 1.8 t f wk +bp;p 250 1.7 c m wk +cap;dog 300 1.9','Hiking in the mountains','Wanderst du gern? Warum oder warum nicht?','Wohin bist du zuletzt gewandert?']],
+['nb','Shopping','Wo kaufst du am liebsten ein?',
+ ['shop|sun|p 320 1.4 a m st;counter 320 1.5 90 till;p 110 1.6 t f hold =bag:e91e63;p 180 1.7 t f point','Clothes shopping','Was trägst du am liebsten?','Was hast du zuletzt gekauft?'],
+ ['supermarket|sun|p 90 1.7 a m carry =shopbag;trolley 150 1.8;p 230 1.6 c f point;p 300 1.8 a f hold =bottle +gl','At the supermarket','Wer macht bei dir die Einkäufe?','Was hast du letzte Woche eingekauft?']],
+['nb','Helping in the community','Hilfst du gern anderen Menschen?',
+ ['canteen|sun|p 150 1.1 a f hold +apron;p 240 1.1 t m hold +apron;counter 200 1.25 220 bread;p 100 1.8 o m hold =tray +coat +beanie;p 300 1.8 a f hold =tray +coat','Volunteers serving food','Möchtest du freiwillig arbeiten? Warum oder warum nicht?','Hast du schon einmal anderen geholfen? Wie?'],
+ ['street Apotheke Post Bank|cloud|p 130 1.7 t f carry =shopbag;p 185 1.7 o f wk +gl +coat;dog 240 1.9;p 300 1.6 a m wk +coat;lamp 30 1','Helping an elderly neighbour','Wie hilfst du deinen Nachbarn?','Was hast du letzte Woche für jemand anderen gemacht?']],
+['nb','Weather and seasons','Welche Jahreszeit magst du am liebsten?',
+ ['park|snow|tree 40 0.6;snowman 120 1.6;p 180 1.7 c f up +beanie +coat;p 240 1.8 c m hold =snowball +beanie +coat;sled 300 1.9;p 345 1.6 a f wave +scarf +coat','Playing in the snow','Was machst du gern im Winter?','Was hast du letzten Winter gemacht?'],
+ ['street|rain|p 80 1.8 a f umb =umbrella:e91e63 +coat;p 160 1.6 t m wk +hp +bp;p 240 1.7 c m umb =umbrella:fdd835;p 320 1.9 a m wk +coat +cap;dog 365 2','A rainy day in town','Was machst du gern, wenn es regnet?','Wie war das Wetter letztes Wochenende?']],
+['nb','Transport','Wie sind die Verkehrsmittel in deiner Gegend?',
+ ['station|cloud|bench 260 1.4;p 245 1.4 o f sit =book;p 275 1.4 o m sit +hat;p 80 1.5 a m carry =suitcase:e53935 +coat;p 150 1.8 t f ph +bp;suitcase 330 2','Waiting for a train','Fährst du gern mit dem Zug? Warum oder warum nicht?','Wohin bist du zuletzt mit dem Zug gefahren?'],
+ ['road|sun|p 50 1.2 a m wk +coat;p 90 1.15 t f ph +hp;p 350 1.2 o f carry =shopbag;bus 200 1.95 #f9a825 Stadtmitte','At the bus stop','Wie kommst du normalerweise in die Stadt?','Wann bist du zuletzt mit dem Bus gefahren?']],
+['mt','Phones','Wie benutzt du dein Handy?',
+ ['living|night|sofa 200 1.6 150;p 150 1.6 t f sit ph;p 200 1.6 t m sit ph +hp;p 250 1.6 c f sit =tablet;tv 60 1.6;cat 330 2;plant 372 1.3','A family on their screens','Wie viele Stunden pro Tag bist du online?','Was hast du gestern auf deinem Handy gemacht?'],
+ ['station|sun|bench 320 1.3;p 320 1.3 o f sit read =book +gl;p 90 1.6 t f ph +hp +bp;p 160 1.7 a m ph +coat;p 230 1.8 t m ph +cap','Everyone on their phones','Was ist deine Lieblings-App und warum?','Wem hast du zuletzt eine Nachricht geschickt?']],
+['mt','Gaming','Spielst du gern Computerspiele?',
+ ['bedroom|night|tv 200 1.3;p 160 1.55 t m sit =controller +hp;p 230 1.55 t f sit =controller;bed 330 1.6 #ef5350','Playing video games','Welche Spiele spielst du am liebsten?','Was hast du letztes Wochenende gespielt?'],
+ ['office|night|p 110 1.55 t m sit +hp;desk 110 1.6 100 laptop;p 280 1.55 t f sit +hp;desk 280 1.6 100 laptop','An online gaming competition','Würdest du gern Profi-Gamer werden? Warum oder warum nicht?','Wie lange warst du gestern am Computer?']],
+['mt','TV and film','Was siehst du gern im Fernsehen?',
+ ['cinema|night|p 270 1.1 t m st +cap;counter 270 1.15 130 popcorn till;p 90 1.8 t f =popcorn;p 150 1.8 t m =ticket;p 205 1.9 t f ph','At the cinema','Welche Filme siehst du am liebsten?','Welchen Film hast du zuletzt gesehen?'],
+ ['living|sun|tv 80 1.5 football;sofa 240 1.6 150 #6d4c41;p 200 1.6 a m sit up;p 245 1.6 t m sit up;p 290 1.6 c f sit =popcorn;dog 350 2','Watching football on TV','Siehst du lieber Sport im Fernsehen oder live?','Was hast du gestern Abend im Fernsehen gesehen?']],
+['mt','Social media','Was ist deine Meinung zu sozialen Medien?',
+ ['castle|sun|p 120 1.8 t f =camera +hat;p 180 1.8 t f wave =phone;p 260 1.7 t m point;p 330 1.9 a m =map +bp','Taking photos on a day out','Postest du gern Fotos? Warum oder warum nicht?','Was hast du zuletzt in den sozialen Medien gepostet?'],
+ ['cafe|sun|p 300 1.15 a f hold +apron;counter 300 1.2 120 coffee;chair 110 1.7;chair 190 1.7;p 110 1.7 t f sit ph;p 190 1.7 t m sit ph;table 150 1.75 90 cups cake','Friends in a café on their phones','Was ist für dich wichtiger: Freunde online oder im echten Leben?','Wie hast du gestern mit deinen Freunden kommuniziert?']],
+['mt','Reading','Was liest du gern?',
+ ['library|sun|p 60 1.5 a m hold =book;p 150 1.7 t f sit read;p 250 1.7 t m sit =tablet +gl;table 200 1.75 140 books;p 335 1.4 o f hold =book +gl','In the library','Liest du lieber Bücher oder auf dem Handy?','Welches Buch hast du zuletzt gelesen?'],
+ ['beach|sun|parasol 100 1.5 #1e88e5;deckchair 115 1.9 #fdd835;p 115 1.85 a f sit read =book +hat ss sk;p 230 1.8 c m up sh ss;sandcastle 280 1.95;p 345 1.7 a m read =tablet +gl ss sh','Reading on the beach','Was liest du gern im Urlaub?','Was hast du letzten Sommer gelesen?']],
+['mt','Music','Welche Musik hörst du gern?',
+ ['concert|night|stage 200 1.0;p 120 1.05 t f =mic up;p 210 1.05 t m =guitar;drums 300 1.1;crowd 200 2.1','A rock concert','Gehst du gern auf Konzerte?','Was war das letzte Konzert, das du gesehen hast?'],
+ ['music|sun|p 110 1.5 t f =guitar;p 200 1.45 t m;keyboard 200 1.55;p 300 1.45 t m;drums 300 1.55;p 365 1.8 a f point =clipboard +gl','A school band','Spielst du ein Instrument?','Hast du schon einmal in einer Band oder einem Chor gesungen oder gespielt?']],
+['mt','Technology at school','Wie benutzt du Technologie in der Schule?',
+ ['classroom|sun|p 200 1.05 a m point;p 80 1.6 t m sit =tablet;p 140 1.6 t f sit =tablet;desk 110 1.65 110;p 260 1.6 t f sit +gl;p 320 1.6 t m sit;desk 290 1.65 110 laptop','Tablets in class','Was ist deine Meinung zu Tablets im Unterricht?','Was hast du letzte Woche im Informatikunterricht gemacht?'],
+ ['office|sun|p 120 1.55 a f sit +gl +hp;desk 120 1.6 110 laptop paper;p 280 1.6 a m hold =tablet;plant 362 1.3','Working on a computer','Möchtest du später am Computer arbeiten?','Was hast du zuletzt am Computer gemacht?']],
+['mt','Online life','Kaufst du gern online ein?',
+ ['living|sun|p 140 1.7 t f hold =bag:8d6e63;p 220 1.7 a m point;p 300 1.6 c m up;cat 70 2;plant 362 1.3','A parcel has arrived','Was kaufst du gern im Internet?','Was hast du zuletzt online bestellt?'],
+ ['street|cloud|lamp 40 1;p 120 1.7 t m ph +hp;p 200 1.7 t f ph;bike 280 1.4;p 330 1.9 a m point +coat','Walking while looking at phones','Ist es gefährlich, beim Gehen aufs Handy zu schauen?','Was ist dir schon einmal mit dem Handy passiert?']],
+['sf','School','Wie findest du deine Schule?',
+ ['classroom|sun|p 200 1.05 a f point +gl;p 80 1.6 t m sit read;p 130 1.6 t f sit;desk 105 1.65 110 books;p 270 1.6 t f sit =pen +hp;p 330 1.6 t m sit;desk 300 1.65 110 paper','A German lesson','Was ist dein Lieblingsfach und warum?','Was hast du gestern in der Schule gemacht?'],
+ ['canteen|sun|chair 110 1.7;chair 180 1.7;p 110 1.7 t f sit eat;p 180 1.7 t m sit ph;table 145 1.75 110 plates bottle;p 290 1.6 t m hold =tray;p 350 1.8 t f hold =tray','Lunchtime in the canteen','Was machst du gern in der Mittagspause?','Was hast du gestern zu Mittag gegessen?']],
+['sf','School rules','Was ist deine Meinung zu Schuluniformen?',
+ ['road Gymnasium Kiosk Café|sun|p 80 1.2 t f wk +bp #1a237e;p 140 1.2 t m wk +bp #1a237e;p 200 1.15 t f ph +bp #1a237e;bus 300 1.95 #e53935 Schule','Going to school','Wie kommst du zur Schule?','Was ist heute Morgen auf dem Schulweg passiert?'],
+ ['classroom|cloud|p 90 1.6 t m sit =pen;desk 90 1.65 70 paper;p 200 1.6 t f sit =pen;desk 200 1.65 70 paper;p 310 1.6 t m sit =pen +gl;desk 310 1.65 70 paper;p 355 1.05 a f st =clipboard','An exam','Wie bereitest du dich auf Prüfungen vor?','Wie war deine letzte Prüfung?']],
+['sf','Part-time jobs','Hast du einen Teilzeitjob?',
+ ['cafe|sun|p 280 1.15 t m hold +apron;counter 290 1.2 130 coffee cakes;chair 90 1.7;p 90 1.7 a f sit =cup;table 110 1.75 80 cups;p 175 1.85 t f hold =tray +apron','Working in a café','Möchtest du in einem Café arbeiten? Warum oder warum nicht?','Wie hast du zuletzt Geld verdient?'],
+ ['garden|sun|p 120 1.6 t m hold =watering;p 200 1.7 c f up ss;p 260 1.7 c m =ball ss sh;dog 320 1.9;flowers 360 1.2','Babysitting','Würdest du gern als Babysitter arbeiten?','Was hast du mit deinem Taschengeld gemacht?']],
+['sf','Future careers','Was möchtest du später beruflich machen?',
+ ['doctor|sun|p 130 1.6 a f st #fafafa +gl =clipboard;couch 270 1.45;p 270 1.55 c m sit;p 340 1.7 a m hold','A doctor at work','Möchtest du im Krankenhaus arbeiten? Warum oder warum nicht?','Was wolltest du als Kind werden?'],
+ ['kitchen|sun|p 110 1.6 a m cook =pan +apron;p 200 1.6 a f hold =knife +apron;p 290 1.6 t m hold =plate +apron;counter 200 1.65 300 bread','Chefs in a kitchen','Was wäre dein Traumberuf?','Hast du schon einmal für andere gekocht?']],
+['sf','Work experience','Was ist deine Meinung zu Arbeitspraktika?',
+ ['office|sun|p 110 1.55 t f sit;desk 110 1.6 110 laptop;p 200 1.6 a m point =clipboard +gl;p 300 1.6 a f hold =cup','Work experience in an office','Wo möchtest du ein Praktikum machen?','Was hast du bei deinem Praktikum gemacht?'],
+ ['farm|cloud|sheep 60 1.2;cow 300 1.3;p 120 1.6 t m hold =watering +cap;p 200 1.6 a f point;dog 250 1.9','Work experience on a farm','Arbeitest du lieber drinnen oder draußen?','Was hast du in den letzten Ferien gemacht?']],
+['sf','School trips','Was ist deine Meinung zu Klassenfahrten?',
+ ['castle|sun|p 80 1.7 a f point =clipboard;p 140 1.8 t m +bp;p 190 1.8 t f +bp =camera;p 240 1.8 t m +bp +cap;p 310 1.7 t f ph +bp','A school trip','Wohin würdest du gern eine Klassenfahrt machen?','Wohin bist du zuletzt mit der Schule gefahren?'],
+ ['airport|sun|p 330 1.3 a f st #1565c0;counter 330 1.35 100 screen;p 80 1.7 a m point =clipboard;p 140 1.8 t f carry =suitcase:e53935;p 200 1.8 t m carry =suitcase:1e88e5;p 260 1.75 t f ph','A school exchange trip','Möchtest du an einem Austausch teilnehmen?','Bist du schon einmal ins Ausland geflogen?']],
+['sf','Further study','Möchtest du an die Uni gehen?',
+ ['library|sun|p 120 1.7 t f sit read +gl;p 200 1.7 t m sit =tablet;p 280 1.7 t f sit =pen;table 200 1.75 220 books laptop','Studying in a library','Wo lernst du am liebsten?','Was hast du letztes Wochenende gelernt?'],
+ ['park|sun|tree 40 0.6;tree 370 0.6;p 100 1.6 t f up #263238 +cap;p 170 1.7 t m up #263238 +cap;p 240 1.7 a f clap +hat;p 310 1.7 a m =camera','A graduation day','Was möchtest du nach der Schule machen?','Was war dein schönster Tag in der Schule?']],
+['sf','Languages','Warum lernst du Deutsch?',
+ ['classroom|sun|p 200 1.05 a m point;p 90 1.6 t f sit =tablet +hp;p 150 1.6 t m sit +hp;desk 120 1.65 120 laptop;p 280 1.6 t f sit +hp;desk 290 1.65 100 laptop','A language lesson','Welche Sprachen findest du nützlich?','Wann hast du angefangen, Deutsch zu lernen?'],
+ ['station|sun|p 90 1.6 t f =map +bp;p 160 1.7 t m point +bp;p 260 1.7 a m hold +cap #1565c0;suitcase 330 1.9 #fdd835','Asking for directions abroad','Sprichst du gern Fremdsprachen im Urlaub?','Hast du schon einmal Deutsch im Ausland gesprochen?']],
+['sf','Jobs and money','Ist Geld für dich wichtig bei einem Job?',
+ ['shop|sun|p 320 1.4 t m st;counter 320 1.5 90 till;p 120 1.6 t f hold =clipboard +apron;p 210 1.7 a f hold =bag:e91e63','A shop assistant at work','Was für einen Teilzeitjob möchtest du haben?','Was hast du mit deinem letzten Taschengeld gekauft?'],
+ ['street Zeitungen Kiosk Post|sun|p 100 1.8 t m carry =bag:fdd835 +cap;bike 160 1.7 #1e88e5;p 260 1.6 a f wk;dog 320 1.9','Delivering newspapers','Würdest du früh am Morgen arbeiten?','Was hast du letzten Samstagmorgen gemacht?']],
+['tt','Holidays','Wie verbringst du am liebsten deine Ferien?',
+ ['beach|sun|parasol 80 1.5 #e53935;towel 90 2 #1e88e5;p 70 2 a f sit +hat ss sk;p 200 1.8 c m up sh ss;sandcastle 240 2;p 300 1.6 t f =ice ss sh;beachball 340 2','A day at the beach','Was machst du gern am Strand?','Wohin bist du letztes Jahr in Urlaub gefahren?'],
+ ['lake|sun|tent 90 1 #ff7043;tent 170 0.9 #43a047;fire 250 1.8;p 210 1.8 t m sit =sausage;p 290 1.8 t f sit =guitar;p 60 1.6 a f carry =bottle','Camping by a lake','Was ist deine Meinung zum Campingurlaub?','Hast du schon einmal gezeltet? Wie war es?']],
+['tt','Sightseeing','Was machst du gern in einer neuen Stadt?',
+ ['castle|sun|p 100 1.9 a f =camera +hat;p 160 1.8 a m =map +bp;p 250 1.7 t f ph;suitcase 210 1.9','Sightseeing near a castle','Welche Sehenswürdigkeiten möchtest du besuchen?','Was hast du bei deinem letzten Ausflug gesehen?'],
+ ['market|sun|fountain 200 1.2;p 90 1.8 a m =camera +cap;p 150 1.7 a f =map +bp;p 280 1.8 c f =ice ss;p 340 1.7 o m wk +hat +gl','Tourists in an old town','Welche Stadt würdest du gern besuchen?','Welche Stadt hast du zuletzt besucht?']],
+['tt','Travel and transport','Wie reist du am liebsten?',
+ ['airport|sun|p 280 1.1 a f st #1565c0;counter 270 1.5 120 screen;p 120 1.8 a m carry =suitcase:1e88e5 +gl;p 170 1.8 c f =balloon:e53935;trolley 60 2','At the airport','Fliegst du gern? Warum oder warum nicht?','Wohin bist du zuletzt geflogen?'],
+ ['station|rain|p 90 1.6 a m umb =umbrella:333333 +coat;p 170 1.7 t f carry =suitcase:ab47bc;p 250 1.7 o f ph +coat +gl;suitcase 320 1.9 #ff7043','A busy station','Was ist besser: Zug oder Auto?','Was ist bei deiner letzten Reise passiert?']],
+['tt','Winter holidays','Fährst du lieber im Sommer oder im Winter in Urlaub?',
+ ['mountain|snow|pine 40 0.6 snow;p 120 1.6 t f +ski +helm +coat;p 200 1.9 a m wave +ski +beanie +coat;snowman 300 1.8;p 340 2 c f hold +beanie +coat;sled 370 2','Skiing','Möchtest du Skifahren lernen? Warum oder warum nicht?','Was hast du in den Winterferien gemacht?'],
+ ['forest|snow|p 120 1.7 a f wk +beanie +coat +scarf;p 180 1.8 c m wk +beanie +coat;sled 230 1.9;dog 280 1.9 #222;p 330 1.6 a m wk +coat +hat','A winter walk','Was machst du gern, wenn es schneit?','Wie hast du die letzten Winterferien verbracht?']],
+['tt','Accommodation','Wo übernachtest du am liebsten im Urlaub?',
+ ['hotel|sun|p 270 1.15 a f st #263238;counter 270 1.2 150 bell keys screen;p 100 1.75 a m carry =suitcase:1e88e5;p 160 1.8 c f =balloon:fdd835;suitcase 200 1.9 #e53935','Arriving at a hotel','Was ist dir in einem Hotel wichtig?','Wo hast du in deinem letzten Urlaub übernachtet?'],
+ ['lake|eve|tent 120 1 #1e88e5;fire 220 1.8;p 180 1.8 a m sit =sausage;p 260 1.8 c f sit;p 320 1.7 a f hold =cup +beanie','An evening at a campsite','Was ist besser: Hotel oder Campingplatz?','Was hast du abends im Urlaub gemacht?']],
+['tt','Food on holiday','Was isst du gern im Urlaub?',
+ ['restaurant|night|chair 130 1.6 #5d4037;chair 270 1.6 #5d4037;p 130 1.6 a f sit;p 200 1.55 c m sit;p 270 1.6 a m sit;table 200 1.65 210 cloth pizza glasses candle;p 355 1.5 a m hold =tray +apron','Eating out on holiday','Probierst du gern neues Essen?','Was hast du im Urlaub gegessen?'],
+ ['beach|eve|p 200 1.15 t m st +cap;counter 200 1.25 150 ice;p 100 1.8 c f =ice ss;p 280 1.8 a m =ice ss sh;p 340 1.9 t f ph ss','An ice-cream stand by the sea','Welches Eis isst du am liebsten?','Was hast du an deinem letzten Ferientag gemacht?']],
+['tt','Holiday weather','Wie ist das Wetter normalerweise in deinem Urlaub?',
+ ['beach|rain|p 100 1.8 a f umb =umbrella:fdd835 +coat;p 180 1.8 c m wk +coat;dog 230 1.9;p 300 1.7 a m wk +beanie +coat','A rainy day at the seaside','Was machst du im Urlaub, wenn es regnet?','Was hast du an einem Regentag im Urlaub gemacht?'],
+ ['pool|sun|p 90 0.9 t f swim;p 180 0.95 t m swim;deckchair 300 2 #e53935;p 300 2 a f sit +hat ss sk;p 60 2 c m =ice sh ss','Relaxing by the pool','Was ist dein ideales Urlaubswetter?','Was hast du letzten Sommer gemacht, als es heiß war?']],
+['tt','Festivals and events','Was ist deine Meinung zu Festivals?',
+ ['park|eve|tent 80 0.8 #ab47bc;tent 160 0.7 #fdd835;flag 350 1.3;p 150 1.7 t f up +hat ss;p 220 1.8 t m up ss sh;p 300 1.7 t f =drink ss sk','At a music festival','Würdest du gern auf ein Festival gehen?','Was hast du letzten Sommer Besonderes gemacht?'],
+ ['market|sun|flag 50 1.2;stall 100 0.9 sausage #f57c00;stall 300 0.9 cheese #6d4c41;p 150 1.8 a m eat =sausage;p 220 1.8 c f =balloon:e91e63;p 290 1.7 a f hold =drink +hat','A town festival','Welche Feste gibt es in deiner Stadt?','Welches Fest hast du zuletzt besucht?']]
+].map(c=>({th:c[0],subj:c[1],open:c[2],pics:[c[3],c[4]].map(p=>({s:p[0],cap:p[1],q:[p[2],p[3]]}))}));
+
+/* Conversation question pools: pr present, pa past, fu future/conditional, op opinion */
+const CONV={
+pw:{pr:['Wie verstehst du dich mit deinen Eltern?','Was macht einen guten Freund aus?','Was machst du gern mit deiner Familie?','Wer ist die wichtigste Person in deinem Leben?','Wie oft triffst du deine Freunde?','Was machst du in deiner Freizeit?','Welche Feste feiert deine Familie?','Hast du ein Haustier?'],
+ pa:['Was hast du letztes Wochenende mit deiner Familie gemacht?','Wie hast du deinen letzten Geburtstag gefeiert?','Wie hast du deinen besten Freund oder deine beste Freundin kennengelernt?','Was hast du als Kind gern gemacht?','Was hast du in den letzten Ferien mit Freunden unternommen?','Wie hast du letztes Jahr ein Fest gefeiert?'],
+ fu:['Möchtest du später heiraten? Warum oder warum nicht?','Wo wirst du in zehn Jahren wohnen?','Wie wirst du deinen nächsten Geburtstag feiern?','Was wirst du nächstes Wochenende mit deinen Freunden machen?','Möchtest du später Kinder haben?','Was würdest du mit deiner Familie machen, wenn du viel Geld hättest?'],
+ op:['Sind Freunde wichtiger als die Familie?','Was ist deine Meinung zu Geschwistern?','Ist es besser, viele Freunde oder wenige gute Freunde zu haben?','Sollten Jugendliche mit sechzehn ausziehen dürfen?','Was ist deine Meinung zu Haustieren?','Streitest du dich oft mit deiner Familie? Warum?']},
+lw:{pr:['Was machst du, um gesund zu bleiben?','Was isst du normalerweise zum Frühstück?','Welchen Sport treibst du gern?','Wie viele Stunden schläfst du pro Nacht?','Was machst du, wenn du gestresst bist?','Isst du gesund? Warum oder warum nicht?','Wie oft treibst du Sport?','Was trinkst du am liebsten?'],
+ pa:['Was hast du gestern gegessen?','Was hast du letzte Woche für deine Gesundheit getan?','Wann warst du zuletzt krank? Was hast du gemacht?','Welchen Sport hast du als Kind gemacht?','Was hast du letztes Wochenende draußen gemacht?','Hast du schon einmal an einem Wettkampf teilgenommen?'],
+ fu:['Was wirst du in Zukunft machen, um gesünder zu leben?','Welchen neuen Sport möchtest du ausprobieren?','Was wirst du heute Abend essen?','Was würdest du ändern, wenn du gesünder leben wolltest?','Wirst du nächstes Jahr mehr Sport treiben?','Was würdest du einem Freund raten, der viel Stress hat?'],
+ op:['Warum sind viele Jugendliche gestresst?','Was ist deine Meinung zu Energydrinks?','Sollte Fast Food teurer sein?','Ist Sport in der Schule wichtig?','Was ist deine Meinung zum Rauchen?','Ist vegetarisches Essen gesünder?']},
+nb:{pr:['Wie ist deine Stadt oder dein Dorf?','Was kann man in deiner Gegend machen?','Wie ist dein Haus oder deine Wohnung?','Was machst du für die Umwelt?','Wie kommst du normalerweise in die Stadt?','Was gefällt dir an deiner Gegend?','Wie sind deine Nachbarn?','Welche Geschäfte gibt es in deiner Stadt?'],
+ pa:['Was hast du neulich in deiner Gegend gemacht?','Wo hast du als Kind gewohnt?','Was hast du zuletzt in der Stadt gekauft?','Was hast du letzte Woche für die Umwelt getan?','Wie war das Wetter letztes Wochenende?','Was hast du letzten Samstag in der Stadt gemacht?'],
+ fu:['Wo wirst du in zehn Jahren wohnen?','Was würdest du in deiner Stadt ändern?','Wie wird deine Stadt in Zukunft aussehen?','Was wirst du nächstes Wochenende in deiner Gegend machen?','Möchtest du später in einer Großstadt wohnen?','Wie wäre dein Traumhaus?'],
+ op:['Wohnst du lieber auf dem Land oder in der Stadt? Warum?','Was ist das größte Problem in deiner Stadt?','Was ist deine Meinung zu Autos in der Stadtmitte?','Sollten öffentliche Verkehrsmittel kostenlos sein?','Ist Recycling wichtig?','Was ist deine Meinung zu großen Einkaufszentren?']},
+mt:{pr:['Wie benutzt du Technologie jeden Tag?','Was machst du gern online?','Welche Apps benutzt du am meisten?','Was siehst du gern im Fernsehen?','Welche Musik hörst du gern?','Liest du gern? Was?','Wie viele Stunden pro Tag bist du online?','Spielst du gern Computerspiele?'],
+ pa:['Wie hast du als Kind Technologie benutzt?','Welchen Film hast du zuletzt gesehen?','Was hast du gestern online gemacht?','Wann hast du dein erstes Handy bekommen?','Was hast du zuletzt im Internet gekauft?','Welches Buch hast du zuletzt gelesen?'],
+ fu:['Wie wird Technologie unser Leben in Zukunft verändern?','Welches Gerät möchtest du dir als Nächstes kaufen?','Welchen Film wirst du als Nächstes sehen?','Könntest du einen Tag ohne Handy leben?','Was wirst du heute Abend im Fernsehen sehen?','Möchtest du später in der Technologie arbeiten?'],
+ op:['Was sind die Gefahren des Internets?','Sollten Handys in der Schule verboten sein?','Was ist deine Meinung zu sozialen Medien?','Sind Computerspiele schlecht für junge Leute?','Liest du lieber Bücher oder E-Books? Warum?','Ist Fernsehen altmodisch?']},
+sf:{pr:['Wie findest du deine Schule?','Was ist dein Lieblingsfach und warum?','Wie ist ein typischer Schultag?','Was ist für dich bei einem Job wichtig?','Hast du einen Teilzeitjob?','Welche Fächer findest du schwierig?','Was machst du nach der Schule?','Wie sind deine Lehrer?'],
+ pa:['Was hast du in der Grundschule gern gemacht?','Was hast du gestern in der Schule gemacht?','Was war deine beste Klassenfahrt?','Hast du schon ein Arbeitspraktikum gemacht?','Was wolltest du als Kind werden?','Wie war deine letzte Prüfung?'],
+ fu:['Was wirst du nach den Prüfungen machen?','Was möchtest du später beruflich machen?','Möchtest du an die Uni gehen? Warum oder warum nicht?','Wo würdest du gern arbeiten?','Was wirst du nächstes Jahr lernen?','Würdest du gern im Ausland arbeiten?'],
+ op:['Was ist deine Meinung zu Schuluniformen?','Ist es wichtig, an die Uni zu gehen?','Sollte der Schultag kürzer sein?','Was ist deine Meinung zu Hausaufgaben?','Sind Fremdsprachen wichtig?','Sollten Schüler einen Teilzeitjob haben?']},
+tt:{pr:['Wie verbringst du am liebsten deine Ferien?','Wohin fährst du gern in Urlaub?','Fährst du lieber mit der Familie oder mit Freunden weg?','Wie reist du am liebsten?','Was machst du gern im Urlaub?','Wo übernachtest du gern?','Was isst du gern im Urlaub?','Was nimmst du immer mit in den Urlaub?'],
+ pa:['Was war dein bester Urlaub?','Wohin bist du letztes Jahr gefahren?','Was hast du bei deinem letzten Ausflug gesehen?','Was ist bei einer Reise einmal schiefgegangen?','Wo hast du im letzten Urlaub gewohnt?','Was hast du in den letzten Sommerferien gemacht?'],
+ fu:['Wohin wirst du nächsten Sommer fahren?','Welches Land würdest du gern besuchen?','Wie wäre dein Traumurlaub?','Was wirst du in den nächsten Ferien machen?','Möchtest du einmal eine Weltreise machen?','Mit wem wirst du nächstes Jahr in Urlaub fahren?'],
+ op:['Warum ist es gut, andere Länder zu besuchen?','Was ist deine Meinung zu Flugreisen und der Umwelt?','Ist Urlaub zu Hause besser als im Ausland?','Was ist deine Meinung zu Campingurlaub?','Sind Pauschalreisen langweilig?','Sollte man im Urlaub die Sprache des Landes sprechen?']}
+};
+
+const CHECK={
+ read:['Clear ä, ö, ü and ß sounds','ei (mein = “mine”) vs ie (Spiel = “shpeel”)','w sounds like English v, v like f, z like ts','-ig endings (wichtig) and ch sounds','Both answers in full sentences, with a reason (weil …)'],
+ role:['All five prompts covered: nothing missed','Two clear questions asked (verb first or a question word)','Used Sie in my questions','Answers were short, clear and complete'],
+ pic:['Described the people, the place and what is happening','Used the past tense for the second question','Used past, present AND future in the conversation','Gave opinions and justified them (weil, obwohl, dass, wenn)','Developed answers rather than one sentence each']};
+
+/* ---------- Progress: which cards this student has already used (kept in this browser) ---------- */
+const SEEN=(()=>{try{return JSON.parse(localStorage.gsSeen||'{}')}catch{return{}}})();['ra','rp','pt'].forEach(k=>{if(!Array.isArray(SEEN[k]))SEEN[k]=[]});
+const saveSeen=()=>{try{localStorage.gsSeen=JSON.stringify(SEEN)}catch{}};
+const markSeen=(k,i)=>{if(!SEEN[k].includes(i)){SEEN[k].push(i);saveSeen()}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const unseen=(k,n,filter=()=>true)=>[...Array(n).keys()].filter(i=>!SEEN[k].includes(i)&&filter(i));
+function pickNew(k,n,filter=()=>true,avoid=-1){const u=unseen(k,n,filter).filter(i=>i!==avoid);if(u.length)return rnd(u);const all=[...Array(n).keys()].filter(i=>filter(i)&&i!==avoid);return all.length?rnd(all):0}
+
+/* ---------- Card renderers ---------- */
+const pic=s=>`<svg viewBox="0 0 400 260" role="img" aria-label="Picture to describe">${drawScene(s)}</svg>`;
+const cardRA=(r,hidden,n)=>`<div class="card"><p class="tag">Task 1 · Read aloud · Card ${n+1} · ${THEMES[r.th]}</p><h2>Read the text aloud.</h2>${hidden?'<div class="collected">The examiner has taken the card. Listen to the questions.</div>':`<p class="small mute">After you have read the text, the examiner will take the card and ask you two questions in German.</p><p class="passage" lang="de">${esc(r.text)}</p>`}</div>`;
+const cardRP=(r,now,n)=>`<div class="card"><p class="tag">Task 2 · Role play · Card ${n+1}</p><h2>${esc(r.title)}</h2><p>${esc(r.scene)} The teacher will speak first and will address you as <b>Sie</b>. You will talk to the teacher using the five prompts below. Where you see <b>?</b> you must ask a question.</p><ol class="prompts">${r.steps.map((s,i)=>`<li class="${s.q?'q':''} ${i===now?'now':''}"><span>${esc(s.p)}</span></li>`).join('')}</ol></div>`;
+const cardPT=(r,ch,pick,n)=>`<div class="card"><p class="tag">Task 3 · Picture task · Card ${n+1} · ${THEMES[r.th]}</p><h2>${pick?'Choose one picture to describe.':'Describe the picture.'}</h2>${pick?`<div class="pics">${r.pics.map((p,i)=>`<button class="pic" data-pic="${i}" aria-pressed="${i===ch}">${pic(p.s)}<span>${'AB'[i]}: ${esc(p.cap)}</span></button>`).join('')}</div>`:`<div class="pics one"><div class="pic">${pic(r.pics[ch].s)}<span>${'AB'[ch]}: ${esc(r.pics[ch].cap)}</span></div></div>`}<p>Describe the <b>people</b>, the <b>location</b> and the <b>activity</b>. The teacher will then ask you two questions about the picture. Then you will have a conversation, starting with the subject: <b>${esc(r.subj)}</b>.</p><p class="small mute">Drawn illustrations stand in for the colour photos used in the real exam.</p></div>`;
+
+/* ---------- Turn scripts: instructions in English, questions in German ---------- */
+const H={read:'Read the whole text aloud clearly. Press Next when you finish.',ans:'Answer in full sentences. Add a reason or an example.',desc:'Describe the people, the location and the activity. Say as much as you can.',past:'Answer using the past tense.',conv:'Develop your answer: opinion + reason + example. Aim for about 5 minutes overall.'};
+function turnsRA(r,intro){return[{c:'ra',ex:intro||'Please read the text aloud.',en:1},{c:'ra',st:H.read,hd:'Read the text aloud'},{act:'hide'},{c:'ra',ex:'Thank you. Now I am going to ask you two questions.',en:1},{c:'ra',ex:r.q[0]},{c:'ra',st:H.ans},{c:'ra',ex:r.q[1]},{c:'ra',st:H.ans}]}
+function turnsRP(r,intro){const t=[{c:'rp',n:-1,ex:intro||'Now we are going to do the role play. I will start.',en:1}];r.steps.forEach((s,i)=>{t.push({c:'rp',n:i,ex:s.say});t.push({c:'rp',n:i,st:(s.q?'Ask a question: ':'')+s.p,hd:`Prompt ${i+1}${s.q?' (?)':''}`})});t.push({c:'rp',n:5,ex:r.end});return t}
+function convQs(r,ch){const P=CONV[r.th],used=new Set([r.open,...r.pics[ch].q]);const take=a=>{const c=a.filter(q=>!used.has(q));const q=c.length?rnd(c):null;if(q)used.add(q);return q};
+ return [take(P.pr),take(P.pa),take(P.fu),take(P.op),take([...P.pr,...P.op])].filter(Boolean)}
+function turnsPT(r,ch,intro){const p=r.pics[ch];const t=[{c:'pt',ex:intro||'Now we are going to do the picture task. Please describe the picture.',en:1},{c:'pt',st:H.desc,hd:'Describe the picture'},{c:'pt',ex:p.q[0]},{c:'pt',st:H.ans},{c:'pt',ex:p.q[1]},{c:'pt',st:H.past},{act:'conv'},{c:'pt',ex:`Now we are going to have a conversation. We will start with the subject: ${r.subj}.`,en:1},{c:'pt',ex:r.open},{c:'pt',st:H.conv,hd:'Conversation'}];
+ convQs(r,ch).forEach(q=>{t.push({c:'pt',ex:q});t.push({c:'pt',st:H.conv,hd:'Conversation'})});t.push({c:'pt',ex:'Thank you. That is the end of the test.',en:1});return t}
+
+/* ---------- Voice ---------- */
+let vDe=null,vEn=null,utt=null;
+function pickVoice(){const v=speechSynthesis.getVoices();vDe=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null;vEn=v.find(x=>/^en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,en){return new Promise(res=>{if(!('speechSynthesis'in window)){setTimeout(res,600);return}
+ speechSynthesis.cancel();utt=new SpeechSynthesisUtterance(text);utt.lang=en?'en-GB':'de-DE';const v=en?vEn:vDe;if(v)utt.voice=v;utt.rate=en?1:.92;
+ let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);res()}};const tm=setTimeout(fin,2500+text.length*110);
+ utt.onend=fin;utt.onerror=fin;speechSynthesis.speak(utt)})}
+
+/* ---------- Recording ---------- */
+let stream=null,mr=null,chunks=[],recMime='';
+const recs=[];
+async function startRec(){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('This browser cannot record audio. Try Chrome, Edge, Firefox or Safari.');
+ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
+ recMime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+ mr=new MediaRecorder(stream,recMime?{mimeType:recMime}:{});chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.start(1000)}
+function stopRec(){return new Promise(res=>{if(!mr||mr.state==='inactive'){res(null);return}
+ mr.onstop=()=>{const type=(mr.mimeType||recMime||'audio/webm').split(';')[0];stream.getTracks().forEach(t=>t.stop());res(new Blob(chunks,{type}))};mr.stop()})}
+const extOf=t=>({'audio/wav':'wav','audio/webm':'webm','audio/mp4':'m4a','audio/ogg':'ogg'}[t]||'webm');
+/* Convert to 16 kHz mono WAV: plays everywhere, including the Google Drive preview. Also measures loudness. */
+async function toWav(blob,pips=[]){
+ const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+ let buf;try{buf=await ac.decodeAudioData(await blob.arrayBuffer())}finally{try{ac.close()}catch{}}
+ const rate=16000,len=Math.max(1,Math.ceil(buf.duration*rate)),off=new OfflineAudioContext(1,len,rate),src=off.createBufferSource();
+ src.buffer=buf;src.connect(off.destination);src.start();
+ const d=(await off.startRendering()).getChannelData(0);
+ let peak=0;for(let i=0;i<d.length;i++){const a=Math.abs(d[i]);if(a>peak)peak=a}
+ const gain=peak>0.001&&peak<0.5?Math.min(8,0.9/peak):1; // lift quiet recordings
+ const dv=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,s)=>[...s].forEach((c,i)=>dv.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');dv.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
+ dv.setUint32(24,rate,true);dv.setUint32(28,rate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,d.length*2,true);
+ for(let i=0;i<d.length;i++)d[i]*=gain;
+ const pl=Math.round(rate*.15);pips.forEach(t=>{const o=Math.round(t*rate);for(let j=0;j<pl&&o+j<d.length;j++)if(o+j>=0)d[o+j]+=.3*Math.sin(2*Math.PI*880*j/rate)*Math.sin(Math.PI*j/pl)}); // beep where each examiner line starts
+ for(let i=0;i<d.length;i++){const s=Math.max(-1,Math.min(1,d[i]));dv.setInt16(44+i*2,s<0?s*32768:s*32767,true)}
+ return{blob:new Blob([dv],{type:'audio/wav'}),peak}}
+
+/* ---------- Session engine ---------- */
+let S=null,tick=null;
+async function runSession(kind,title,turns,ctx){
+ if(micS)micDone();S={kind,title,turns,ctx,i:0,t0:Date.now(),hidden:false,conv:0,id:Math.random(),cues:[],r0:0,lastC:''};
+ show('exam');$('#next').disabled=true;$('#replay').disabled=true;$('#turn').classList.add('hide');$('#bubble').textContent='…';$('#micErr').classList.add('hide');$('#recDot').classList.remove('hide');
+ $('#examNotesBox').classList.toggle('hide',!ctx.notes);$('#examNotes').textContent=ctx.notes||'';
+ try{await startRec();if(S)S.r0=performance.now()}catch(e){$('#micErr').innerHTML=`<b>Recording isn't working.</b> ${esc(e.message||'Microphone permission was refused.')} You can still practise, but nothing will be saved. Allow microphone access in your browser settings and try again.`;$('#micErr').classList.remove('hide');$('#recDot').classList.add('hide')}
+ clearInterval(tick);tick=setInterval(()=>{if(!S)return;const s=Math.floor((Date.now()-S.t0)/1000);$('#clock').textContent=fmt(s);if(S.conv)$('#phase').textContent=`Conversation: ${fmt(Math.floor((Date.now()-S.conv)/1000))} of about 5:00`},500);
+ step()}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function drawCard(t){const c=S.ctx;$('#examCard').innerHTML=t.c==='ra'?cardRA(c.ra,S.hidden,c.rai):t.c==='rp'?cardRP(c.rp,t.n,c.rpi):cardPT(c.pt,c.ch,false,c.pti);
+ const names={ra:'Task 1: Read aloud',rp:'Task 2: Role play',pt:'Task 3: Picture task'};if(!S.conv)$('#phase').textContent=names[t.c]}
+async function step(){if(!S)return;const id=S.id,t=S.turns[S.i];if(!t){finish();return}
+ if(t.act){if(t.act==='hide')S.hidden=true;if(t.act==='conv')S.conv=Date.now();S.i++;step();return}
+ drawCard(t);
+ const cue=(who,text)=>S.cues.push({t:S.r0?(performance.now()-S.r0)/1000:(Date.now()-S.t0)/1000,who,text});
+ if(t.c!==S.lastC){S.lastC=t.c;cue('',{ra:'TASK 1: READ ALOUD',rp:'TASK 2: ROLE PLAY ('+(S.ctx.rp?.title||'')+')',pt:'TASK 3: PICTURE TASK ('+(S.ctx.pt?.pics[S.ctx.ch].cap||'')+')'}[t.c])}
+ if(t.ex)cue('Examiner',t.ex);
+ else if(t.c==='rp')cue('Card',`Prompt ${t.n+1}${S.ctx.rp.steps[t.n].q?' (?)':''}: ${S.ctx.rp.steps[t.n].p}`);
+ else if(t.c==='ra'&&!S.hidden)cue('Card','Student reads aloud: '+S.ctx.ra.text);
+ if(t.ex){$('#bubble').textContent=t.ex;$('#bubble').lang=t.en?'en':'de';$('#face').classList.add('talk');$('#exState').textContent='Speaking…';$('#turn').classList.add('hide');$('#next').disabled=true;$('#replay').disabled=true;
+  await speak(t.ex,t.en);if(!S||S.id!==id)return;$('#face').classList.remove('talk');$('#exState').textContent='Listening';S.last=t.ex;S.lastEn=t.en;S.i++;step()}
+ else{$('#turn').classList.remove('hide');$('#turnHead').textContent=t.hd||'Your turn';$('#turnHint').textContent=t.st;$('#next').disabled=false;$('#replay').disabled=!S.last;$('#next').focus({preventScroll:true})}}
+$('#next').onclick=()=>{if(!S)return;speechSynthesis?.cancel();S.i++;step()};
+$('#replay').onclick=()=>{if(S?.last)speak(S.last,S.lastEn)};
+$('#stop').onclick=()=>finish();
+$('#showText').onchange=e=>{$('#bubble').classList.toggle('blur',!e.target.checked);try{localStorage.gsShow=e.target.checked?1:''}catch{}};
+try{if(localStorage.gsShow){$('#showText').checked=true;$('#bubble').classList.remove('blur')}}catch{}
+async function finish(){if(!S)return;const s=S;S=null;clearInterval(tick);if('speechSynthesis'in window)speechSynthesis.cancel();
+ const raw=await stopRec();mr=null;show('done');$('#doneCheck').innerHTML=(s.kind==='mock'?[...CHECK.read,...CHECK.role,...CHECK.pic]:CHECK[s.kind]).map(x=>`<li><label class="tg"><input type="checkbox"> ${esc(x)}</label></li>`).join('');
+ $('#doneAgain').onclick=()=>{location.hash=s.kind==='mock'?'mock':s.kind==='pic'?'picture':s.kind;route()};
+ $('#doneRec').innerHTML='';$('#doneMsg').textContent='Preparing your recording…';
+ let blob=raw,peak=null;if(raw&&raw.size){try{const w=await toWav(raw,s.cues.filter(c=>c.who==='Examiner').map(c=>c.t));blob=w.blob;peak=w.peak}catch(e){console.warn('WAV conversion failed',e)}}
+ if(blob&&blob.size){const r={title:s.title,cues:s.cues,blob,url:URL.createObjectURL(blob),mime:blob.type,when:new Date(),secs:Math.round((Date.now()-s.t0)/1000)};recs.unshift(r);countRecs();
+  $('#doneMsg').textContent=UPLOAD_URL?'Listen back, then send it to your teacher.':'Listen back, then download it to hand in.';
+  if(peak!==null&&peak<0.003)$('#doneMsg').innerHTML='<b style="color:var(--red)">This recording seems to be silent.</b> Check that your microphone is switched on and allowed for this page (and is the right one in your browser settings), then try again.';
+  $('#doneRec').append(recItem(r))}
+ else $('#doneMsg').textContent='No audio was recorded this time.'}
+
+/* ---------- Recordings list + sending ---------- */
+function countRecs(){const n=recs.length;$('#recCount').textContent=n;$('#recCount').classList.toggle('hide',!n)}
+function fileName(r){const n=($('#sName').value||'student').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'student';const d=r.when;return `${n} - ${r.title} - ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.${extOf(r.mime)}`}
+function recItem(r){const d=document.createElement('div');d.className='card rec-item';
+ d.innerHTML=`<b></b> <span class="small mute"></span><audio controls preload="metadata"></audio><details class="cues"><summary style="min-height:44px;cursor:pointer">Questions and timings (a beep in the recording marks each question)</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.5;margin:0"></pre></details><div class="actions" style="margin-top:6px;align-items:center"><a class="dl"><button>Download</button></a><a class="dlq"><button>Download question list</button></a>${UPLOAD_URL?'<button class="pri send">Send to my teacher</button>':''}<span class="st"></span></div>`;
+ d.querySelector('b').textContent=r.title;d.querySelector('.small').textContent=`${fmt(r.secs)} · ${r.when.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`;
+ d.querySelector('audio').src=r.url;const a=d.querySelector('.dl');a.href=r.url;a.download=fileName(r);a.onclick=()=>{a.download=fileName(r)};
+ const txt=cueText(r);d.querySelector('.cues pre').textContent=txt;const q=d.querySelector('.dlq');q.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));q.onclick=()=>{q.download=fileName(r).replace(/\.\w+$/,'.txt')};q.download=fileName(r).replace(/\.\w+$/,'.txt');
+ const st=d.querySelector('.st');if(r.sent){st.textContent=r.sent;st.className='st ok'}
+ const b=d.querySelector('.send');if(b)b.onclick=()=>send(r,b,st);return d}
+const cueText=r=>(r.cues||[]).map(c=>c.who?`${fmt(Math.max(0,Math.round(c.t))).padStart(5)}  ${c.who}: ${c.text}`:`\n${fmt(Math.max(0,Math.round(c.t))).padStart(5)}  ${c.text}`).join('\n').trim();
+const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)});
+async function send(r,btn,st){const name=$('#sName').value.trim(),group=$('#sGroup').value.trim();
+ if(!name||!group){st.textContent='Type your name and class at the top of the page first.';st.className='st bad';$(name?'#sGroup':'#sName').focus();return}
+ btn.disabled=true;st.className='st';st.textContent='Sending…';
+ const body=JSON.stringify({name,group,task:r.title,mime:r.mime,secs:r.secs,cues:cueText(r),data:await b64(r.blob)});
+ const ok=m=>{r.sent=m;st.textContent=m;st.className='st ok';btn.textContent='Send again';btn.disabled=false};
+ const bad=m=>{st.textContent=m;st.className='st bad';btn.disabled=false};
+ try{const res=await fetch(UPLOAD_URL,{method:'POST',body});const j=await res.json();if(j.ok)ok('Sent ✓ Your teacher has it.');else bad('Not sent: '+(j.error||'server error')+'. Download it and hand it in instead.')}
+ catch(e){if(e instanceof TypeError){try{await fetch(UPLOAD_URL,{method:'POST',mode:'no-cors',body});ok('Sent, but no confirmation came back. Download a copy too, just in case.')}catch{bad('Could not connect. Check your internet, or download it and hand it in.')}}
+  else bad('Not sent: the upload link may be wrong. Download it and hand it in instead.')}}
+function renderRecs(){$('#recIntro').textContent=recs.length?(UPLOAD_URL?'Recordings stay on this page only until you close it. Send or download them first.':'Recordings stay on this page only until you close it. Download them to hand in.'):'Nothing recorded yet. Every practice task and mock exam is recorded automatically.';
+ const l=$('#recList');l.innerHTML='';recs.forEach(r=>l.append(recItem(r)))}
+addEventListener('beforeunload',e=>{if(recs.some(r=>!r.sent)){e.preventDefault();e.returnValue=''}});
+
+/* ---------- Practice pickers: 50 cards each, "Next new card" skips ones already done ---------- */
+const PK={};
+function picker(key,view,el,prev,items,label,render){
+ let cur=pickNew(key,items.length);
+ const draw=()=>{const done=SEEN[key].length;
+  el.innerHTML=`<label class="small" for="sel-${key}">Card</label><select id="sel-${key}">${items.map((x,i)=>`<option value="${i}"${i===cur?' selected':''}>${i+1}. ${esc(label(x))}${SEEN[key].includes(i)?' ✓':''}</option>`).join('')}</select><button id="new-${key}">Next new card</button><span class="small mute">${done} of ${items.length} done</span>`;
+  el.querySelector('select').onchange=e=>{cur=+e.target.value;draw()};
+  el.querySelector('button').onclick=()=>{cur=pickNew(key,items.length,()=>true,cur);draw()};
+  render(items[cur],cur)};
+ PK[view]=draw;draw()}
+picker('ra','read',$('#pickRead'),$('#prevRead'),RA,r=>THEMES[r.th],(r,i)=>{$('#prevRead').innerHTML=cardRA(r,false,i)+'<div class="actions"><button class="rec" id="goRA">● Start: record and begin</button></div><p class="small mute">Prepare first if you like: read it through quietly and mark tricky sounds.</p>';$('#goRA').onclick=()=>{markSeen('ra',i);runSession('read','Read aloud card '+(i+1),turnsRA(r),{ra:r,rai:i})}});
+picker('rp','role',$('#pickRole'),$('#prevRole'),RP,r=>r.title,(r,i)=>{$('#prevRole').innerHTML=cardRP(r,-1,i)+'<div class="actions"><button class="rec" id="goRP">● Start: record and begin</button></div>';$('#goRP').onclick=()=>{markSeen('rp',i);runSession('role','Role play card '+(i+1)+' ('+r.title+')',turnsRP(r),{rp:r,rpi:i})}});
+picker('pt','picture',$('#pickPic'),$('#prevPic'),PT,r=>THEMES[r.th]+': '+r.subj,(r,i)=>{let ch=0;const draw=()=>{$('#prevPic').innerHTML=cardPT(r,ch,true,i)+'<div class="actions"><button class="rec" id="goPT">● Start: record and begin</button></div>';
+  $('#prevPic').querySelectorAll('.pic').forEach(b=>b.onclick=()=>{ch=+b.dataset.pic;draw()});$('#goPT').onclick=()=>{markSeen('pt',i);runSession('pic','Picture card '+(i+1)+' ('+r.pics[ch].cap+')',turnsPT(r,ch),{pt:r,ch,pti:i})}};draw()});
+
+/* ---------- Mock exam: three cards the student has not used yet ---------- */
+let mockTh='any',M=null,prepT=null;
+$('#mockTheme').innerHTML=`<span class="mute" style="align-self:center">Picture card theme:</span>`+[['any','Surprise me'],...Object.entries(THEMES)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==='any'}">${v}</button>`).join('');
+$('#mockTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;mockTh=b.dataset.k;$('#mockTheme').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+function mockProg(){const n=k=>unseen(k,{ra:RA,rp:RP,pt:PT}[k].length).length;const left=Math.min(n('ra'),n('rp'),n('pt'));
+ $('#mockProg').innerHTML=`<span><b>${left}</b> mock exams left with all-new cards</span><span>Read aloud: ${SEEN.ra.length}/50 done</span><span>Role plays: ${SEEN.rp.length}/50</span><span>Picture cards: ${SEEN.pt.length}/50</span>`}
+let resetArm=0;$('#resetProg').onclick=()=>{if(!resetArm){resetArm=1;$('#resetProg').textContent='Click again to clear your progress';setTimeout(()=>{resetArm=0;$('#resetProg').textContent='Reset my progress'},4000);return}
+ ['ra','rp','pt'].forEach(k=>SEEN[k].length=0);saveSeen();resetArm=0;$('#resetProg').textContent='Progress cleared';mockProg()};
+$('#mockGo').onclick=()=>{const pti=pickNew('pt',PT.length,i=>mockTh==='any'||PT[i].th===mockTh),pt=PT[pti];
+ const rai=pickNew('ra',RA.length,i=>RA[i].th!==pt.th),rpi=pickNew('rp',RP.length);
+ markSeen('ra',rai);markSeen('rp',rpi);markSeen('pt',pti);
+ M={ra:RA[rai],rai,rp:RP[rpi],rpi,pt,pti,ch:0,end:Date.now()+15*60000};$('#notes').value='';show('prep');drawPrep();clearInterval(prepT);prepT=setInterval(prepTick,500);prepTick()};
+function drawPrep(){$('#prepCards').innerHTML=cardRA(M.ra,false,M.rai)+cardRP(M.rp,-1,M.rpi)+cardPT(M.pt,M.ch,true,M.pti);$('#prepCards').querySelectorAll('.pic').forEach(b=>b.onclick=()=>{M.ch=+b.dataset.pic;drawPrep()})}
+function prepTick(){if(!M)return;const s=Math.max(0,Math.round((M.end-Date.now())/1000));$('#prepClock').textContent=fmt(s);
+ $('#prepMsg').textContent=s===0?'Preparation time is over. Start when you are ready.':s<=60?'Final minute: in the real exam this happens in the exam room.':'Silent preparation. Read all three cards and make notes.'}
+$('#prepCancel').onclick=()=>{clearInterval(prepT);M=null;location.hash='mock';route()};
+$('#prepStart').onclick=()=>{clearInterval(prepT);const m=M;M=null;
+ const t=[...turnsRA(m.ra,'We are now going to start the speaking test. The first task is the read aloud. Please read the text aloud.'),...turnsRP(m.rp,'Thank you. Now we are going to do the role play. I will start.'),...turnsPT(m.pt,m.ch,'Thank you. Now we are going to do the picture task. Please describe the picture.')];
+ runSession('mock','Mock exam ('+THEMES[m.pt.th]+', cards '+(m.rai+1)+'-'+(m.rpi+1)+'-'+(m.pti+1)+')',t,{ra:m.ra,rai:m.rai,rp:m.rp,rpi:m.rpi,pt:m.pt,pti:m.pti,ch:m.ch,notes:$('#notes').value})};
+
+/* ---------- Routing + student details ---------- */
+const views=['mock','prep','read','role','picture','recordings','exam','done'];
+function show(v){views.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+function route(){if(S){finish();return}const h=location.hash.slice(1)||'mock';const v=['mock','read','role','picture','recordings'].includes(h)?h:'mock';
+ if(M&&v==='mock'){show('prep')}else show(v);if(v==='recordings')renderRecs();if(v==='mock')mockProg();if(PK[v])PK[v]();
+ $('#nav').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v))}
+addEventListener('hashchange',route);
+$('#nav').addEventListener('click',e=>{const l=e.target.closest('a');if(l&&l.getAttribute('href')===(location.hash||'#mock'))setTimeout(route)});
+['sName','sGroup'].forEach(k=>{const el=$('#'+k);try{el.value=localStorage['gs'+k]||''}catch{}el.oninput=()=>{try{localStorage['gs'+k]=el.value}catch{}}});
+/* ---------- Microphone check as soon as the page opens ---------- */
+let micS=null,micAC=null,micRAF=0,micT=0;
+function micStop(){cancelAnimationFrame(micRAF);clearTimeout(micT);if(micS){micS.getTracks().forEach(t=>t.stop());micS=null}if(micAC){try{micAC.close()}catch{}micAC=null}$('#micLv').classList.add('hide');$('#micDone').classList.add('hide')}
+function micState(cls,msg,help){$('#mic').className='mic '+cls;$('#micMsg').textContent=msg;$('#micHelp').textContent=help||'';$('#micHelp').classList.toggle('hide',!help)}
+async function micCheck(){
+ micStop();
+ if(!navigator.mediaDevices?.getUserMedia){micState('bad','This browser can’t use the microphone.',location.protocol!=='https:'?'Open this page from its https:// link.':'Try Safari on iPhone or Chrome on Android.');return}
+ micState('','Microphone: please tap “Allow” when your phone asks.');
+ try{micS=await navigator.mediaDevices.getUserMedia({audio:true})}
+ catch(e){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  micState('bad','Microphone is off, so your answers can’t be recorded.',ios?'iPhone/iPad: tap “aA” (or the icon) in the address bar › Website Settings › Microphone › Allow. Also check Settings › Safari › Microphone. Then tap Try again.':'Tap the icon next to the web address › Permissions (or Site settings) › Microphone › Allow. Also check your phone’s settings allow the browser to use the microphone. Then tap Try again.');
+  $('#micBtn').textContent='Try again';$('#micBtn').classList.remove('hide');return}
+ $('#micBtn').classList.add('hide');micState('ok','Microphone is on ✓ Say something: the green bar should move.');$('#micLv').classList.remove('hide');$('#micDone').classList.remove('hide');
+ try{const AC=window.AudioContext||window.webkitAudioContext;micAC=new AC();const an=micAC.createAnalyser();an.fftSize=512;micAC.createMediaStreamSource(micS).connect(an);const d=new Uint8Array(an.fftSize);
+  const loop=()=>{an.getByteTimeDomainData(d);let m=0;for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]-128));$('#micLv i').style.width=Math.min(100,m*1.6)+'%';micRAF=requestAnimationFrame(loop)};loop();
+  if(micAC.state==='suspended')addEventListener('pointerdown',()=>{if(micAC)micAC.resume()},{once:true})}catch{}
+ micT=setTimeout(micDone,60000)}
+function micDone(){micStop();micState('ok','Microphone is on ✓')}
+$('#micBtn').onclick=micCheck;$('#micDone').onclick=micDone;
+micCheck();
+countRecs();route();
+}
+</script>
+</body>
+</html>
